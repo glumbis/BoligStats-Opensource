@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Samværskalender – lag kalender for samvær og delt bosted (annenhver helg, 7–7, 2-2-5-5)</title>
+  <meta name="description" content="Gratis samværskalender: velg vanlig samværsrett, annenhver uke, 2-2-5-5 eller 2-2-3, legg inn skoleferiene og få en kalender for hele året, netter hos hver forelder og en .ics-fil.">
+  <meta property="og:title" content="Samværskalender: lag en ferdig kalender for samvær og delt bosted">
+  <meta property="og:description" content="Velg ordning og ferier, og få en kalender for hele året med netter hos hver forelder. Last ned som .ics. Gratis, og alt skjer i nettleseren din.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Samværskalender",
+    "description": "Gjør en samværsordning (vanlig samværsrett etter barneloven § 43, annenhver uke, 2-2-5-5 eller 2-2-3) og skoleferiene om til en kalender med netter hos hver forelder og en .ics-fil.",
+    "inLanguage": "nb",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Alle (nettleser)",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+    "license": "https://opensource.org/licenses/MIT",
+    "publisher": { "@type": "Organization", "name": "BoligStats", "url": "https://boligstats.no" }
+  }
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Samværskalender: lag en ferdig kalender for samvær og delt bosted</h1>
+  <p class="ingress">Velg ordningen dere har, når den starter og når skoleferiene er. Du får en kalender for hele perioden, hvor mange netter barnet er hos hver av dere, en tekst som kan legges ved avtalen og en kalenderfil (.ics) som begge kan legge inn i sin egen kalender. Alt skjer i nettleseren din. Ingenting du skriver sendes noe sted eller lagres.</p>
+  <p class="merk">Kalenderen er et hjelpemiddel, ikke en avtale. Etter <a href="https://lovdata.no/lov/1981-04-08-7/§48">barneloven § 48</a> skal det som er best for barnet, komme først.</p>
+
+  <form id="skjema" novalidate>
+    <fieldset class="felt">
+      <legend>Foreldrene</legend>
+      <div class="felt">
+        <label for="navn1">Navn på forelder 1</label>
+        <input id="navn1" name="navn1" type="text" autocomplete="off" maxlength="40" placeholder="Forelder 1" aria-describedby="navn-hjelp">
+      </div>
+      <div class="felt">
+        <label for="navn2">Navn på forelder 2</label>
+        <input id="navn2" name="navn2" type="text" autocomplete="off" maxlength="40" placeholder="Forelder 2" aria-describedby="navn-hjelp">
+      </div>
+      <p class="hjelp" id="navn-hjelp">Valgfritt, for eksempel «Mamma» og «Pappa». Ved vanlig samværsrett er forelder 1 den barnet bor fast hos, og forelder 2 den som har samvær.</p>
+    </fieldset>
+
+    <div class="felt">
+      <label for="ordning">Ordning</label>
+      <select id="ordning" name="ordning" aria-describedby="ordning-hjelp"></select>
+      <p class="hjelp" id="ordning-hjelp"></p>
+    </div>
+
+    <div class="felt">
+      <label for="start">Første dag hos forelder 2</label>
+      <input id="start" name="start" type="date" required aria-describedby="start-hjelp">
+      <p class="hjelp" id="start-hjelp"></p>
+    </div>
+
+    <div id="vanlig-valg">
+      <div class="felt">
+        <label for="helg">Samværshelgen varer</label>
+        <select id="helg" name="helg"></select>
+      </div>
+      <div class="felt">
+        <label for="midtuke">Kveld i uka med overnatting</label>
+        <select id="midtuke" name="midtuke" aria-describedby="midtuke-hjelp">
+          <option value="0">Mandag</option>
+          <option value="1">Tirsdag</option>
+          <option value="2" selected>Onsdag</option>
+          <option value="3">Torsdag</option>
+          <option value="-1">Ingen</option>
+        </select>
+        <p class="hjelp" id="midtuke-hjelp">Loven sier «ein ettermiddag i veka med overnatting», men ikke hvilken dag. Velg den dere har avtalt.</p>
+      </div>
+    </div>
+
+    <fieldset class="felt">
+      <legend>Hvilken periode skal kalenderen dekke?</legend>
+      <div class="rad">
+        <div class="felt">
+          <label for="fra">Første dag</label>
+          <input id="fra" name="fra" type="date" required>
+        </div>
+        <div class="felt">
+          <label for="til">Siste dag</label>
+          <input id="til" name="til" type="date" required aria-describedby="til-hjelp">
+        </div>
+      </div>
+      <p class="hjelp" id="til-hjelp">Høyst tre år.</p>
+    </fieldset>
+
+    <fieldset class="felt">
+      <legend>Ferier og andre perioder</legend>
+      <p class="hjelp" id="perioder-hjelp">Perioder her går foran den faste ordningen. Skoleferiene bestemmes av hver kommune (<a href="https://lovdata.no/lov/2023-06-09-30/§14-1">opplæringslova § 14-1</a>), så finn datoene i skoleruta til kommunen eller skolen. «Til» er dagen barnet drar videre (byttedagen). Rader uten datoer hoppes over. Står to perioder over hverandre, gjelder den som står nederst.</p>
+      <ol id="perioder" class="perioder"></ol>
+      <button type="button" id="ny-periode" class="sekundaer">Legg til periode</button>
+    </fieldset>
+
+    <button type="submit">Lag kalender</button>
+  </form>
+
+  <section id="resultat" aria-labelledby="resultat-tittel">
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="feil" class="feil" role="alert" hidden></div>
+    <div id="svar" hidden>
+      <h2 id="resultat-tittel">Kalenderen</h2>
+      <p id="periode-tekst" class="sammendrag"></p>
+      <ul id="tall" class="tall"></ul>
+      <p id="ordning-tekst"></p>
+      <ul id="advarsler" class="advarsler"></ul>
+      <p id="sommer-tekst" hidden></p>
+      <p id="klasse-tekst"></p>
+
+      <div class="knapper">
+        <button type="button" id="kopier">Kopier tekst</button>
+        <button type="button" id="skriv">Skriv ut</button>
+        <span class="ics">
+          <label for="ics-hvem" class="synlig-label">Kalenderfil med</label>
+          <select id="ics-hvem">
+            <option value="0">begges dager</option>
+            <option value="1">bare dagene hos forelder 1</option>
+            <option value="2">bare dagene hos forelder 2</option>
+          </select>
+          <button type="button" id="ics">Last ned kalender (.ics)</button>
+        </span>
+        <span id="kopiert" class="status" aria-live="polite"></span>
+      </div>
+      <details>
+        <summary>Vis teksten</summary>
+        <label for="tekst" class="skjult">Teksten som kopieres</label>
+        <textarea id="tekst" rows="14" readonly></textarea>
+      </details>
+
+      <h2>Slik leser du kalenderen</h2>
+      <ul>
+        <li>Hver dag viser hvem barnet sover hos natten etter den dagen: <span class="merke f1">1</span> <span id="forklar1">forelder 1</span>, <span class="merke f2">2</span> <span id="forklar2">forelder 2</span>.</li>
+        <li>En dag med tykk venstre kant er en <strong>byttedag</strong>: barnet flytter til den andre forelderen denne dagen.</li>
+        <li>Røde dager (helligdager, 1. og 17. mai) har rødt tall og står under måneden. Søndager er ikke merket.</li>
+        <li>Kalenderfilen har én heldagshendelse for hver periode barnet er hos samme forelder. Den går inn i Google Kalender, Outlook og Apple Kalender (velg «importer»).</li>
+      </ul>
+      <div id="maaneder" class="maaneder"></div>
+    </div>
+  </section>
+
+  <section class="kilder">
+    <h2>Slik regner verktøyet</h2>
+    <ul>
+      <li><strong>Vanlig samværsrett:</strong> Avtaler eller bestemmer dere «vanleg samværsrett», gir det etter <a href="https://lovdata.no/lov/1981-04-08-7/§43">barneloven § 43</a> rett til en ettermiddag i uka med overnatting, annenhver helg, til sammen tre uker i sommerferien og annenhver høst-, jule-, vinter- og påskeferie. Loven sier ikke hvilken ukedag eller hvor lang helgen er, så det velger du.</li>
+      <li><strong>Annenhver uke (7–7):</strong> barnet bytter hjem samme ukedag hver uke, og bor sju netter hos hver.</li>
+      <li><strong>2-2-5-5:</strong> forelder 1 har alltid mandag og tirsdag, forelder 2 alltid onsdag og torsdag, og helgene fra fredag til søndag veksler. Hver forelder får fem netter på rad annenhver uke.</li>
+      <li><strong>2-2-3:</strong> barnet bor to, to og tre netter hos hver, og uka etter er speilvendt.</li>
+      <li>Uka (mandag–søndag) som inneholder startdatoen, er uka der forelder 2 har helgen. Ved annenhver uke er startdatoen den første byttedagen. Rytmen gjelder også bakover, før startdatoen.</li>
+      <li>Ferier og andre perioder går foran rytmen. Rytmen fortsetter som før etter en ferie.</li>
+      <li><strong>Samværsklasse:</strong> NAV deler samvær inn i fire klasser etter hvor mange netter samværsforelderen har i snitt per måned: klasse 1 er 2–3 netter, klasse 2 er 4–8, klasse 3 er 9–13 og klasse 4 er 14–15 (<a href="https://lovdata.no/dokument/SF/forskrift/2003-01-15-123">forskrift om fastsetjing og endring av fostringstilskot og barnebidrag § 9</a>). Klassen påvirker fradraget i barnebidraget. Verktøyet regner snittet som netter delt på antall måneder i perioden og runder av til nærmeste hele natt. Det er et anslag: NAV bruker sin egen <a href="https://www.nav.no/barnebidrag">samværskalkulator</a>, og samvær uten overnatting er alltid klasse 1 hos NAV. Klassene gjelder når barnet bor fast hos én av dere.</li>
+      <li>Røde dager: <a href="https://lovdata.no/lov/1995-02-24-12/§2">helligdagsfredloven § 2</a> (påsken regnes ut for hvert år) og <a href="https://lovdata.no/dokument/NL/lov/1947-04-26-1">lov om 1. og 17. mai som høgtidsdager § 1</a>. Julaften og nyttårsaften er ikke røde dager.</li>
+    </ul>
+
+    <h2>Forutsetninger og kilder</h2>
+    <p>Reglene ble sjekket 16. desember 2026. En ny barnelov (<a href="https://lovdata.no/dokument/LTI/lov/2025-06-20-40">lov 20. juni 2025 nr. 40</a>) er vedtatt, men gjelder først fra den dagen Kongen bestemmer. Da reglene ble sjekket, gjaldt fortsatt barneloven fra 1981, og det er den verktøyet følger.</p>
+    <ul>
+      <li>Vanlig samværsrett, og hva det skal legges vekt på når dere avtaler samvær (blant annet barnets alder, tilknytning til nærmiljøet og reiseavstand): <a href="https://lovdata.no/lov/1981-04-08-7/§43">barneloven § 43</a> (Lovdata).</li>
+      <li>Fast bosted hos én eller begge (delt bosted): <a href="https://lovdata.no/lov/1981-04-08-7/§36">barneloven § 36</a>. Barnets beste først: <a href="https://lovdata.no/lov/1981-04-08-7/§48">barneloven § 48</a>.</li>
+      <li>Foreldre som ikke bor sammen, avtaler selv bosted og samvær: <a href="https://www.regjeringen.no/no/tema/familie-og-barn/innsiktsartikler/bosted-og-samvar/avtaler-om-fast-bosted-og-samvar/id749587/">regjeringen.no om avtaler om fast bosted og samvær</a>.</li>
+      <li>Samværsklassene: <a href="https://lovdata.no/dokument/SF/forskrift/2003-01-15-123">forskrift 15. januar 2003 nr. 123 § 9</a> og <a href="https://www.nav.no/barnebidrag">NAV om barnebidrag</a>.</li>
+      <li>Skoleruta: <a href="https://lovdata.no/lov/2023-06-09-30/§14-1">opplæringslova § 14-1</a>.</li>
+      <li>Kalenderfilen følger iCalendar-standarden <a href="https://www.rfc-editor.org/rfc/rfc5545">RFC 5545</a>.</li>
+    </ul>
+    <p>Verktøyet vet ikke når skoleferiene er der dere bor, tar ikke med samvær uten overnatting, og kan ikke legge inn faste avtaler som bare gjelder noen uker. Legg slike ting inn som egne perioder.</p>
+    <p>Trenger dere hjelp til å bli enige, eller til å lage en avtale: <a href="https://www.bufdir.no/familie/foreldresamarbeid/">familievernkontoret</a> tilbyr samtaler, kurs og mekling (<a href="https://www.bufdir.no/familie/familievernkontorer/">finn kontoret ditt</a>), og <a href="https://www.bufdir.no/familie/samlivsbrudd/mekling/">meklingen er gratis</a>.</p>
+    <p class="ikke-rad">Dette er et hjelpemiddel, ikke juridisk rådgivning. Kalenderen er ikke en bindende avtale. Les <a href="https://lovdata.no/dokument/NL/lov/1981-04-08-7">barneloven</a> på Lovdata, og spør familievernkontoret eller NAV om det som gjelder dere.</p>
+  </section>
+</main>
+<footer>
+  <p>Et gratis verktøy fra <a href="https://boligstats.no">BoligStats</a> · <a href="https://github.com/glumbis/BoligStats-Opensource/tree/main/tools/samvaerskalender-generator">Kildekode (MIT)</a></p>
+</footer>
+</body>
+</html>

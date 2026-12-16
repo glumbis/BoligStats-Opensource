@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-labelledby="t2 d2" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="t2">State money for protection against floods and landslides in Norway compared with the Gjerdrum committee's recommendation</title>
+<desc id="d2">NOK million, nominal. NOU 2022: 3 recommended 1,500 per year for protecting existing buildings, against just under 300 at the time. NVE spent about 325 on ordinary protection and environmental measures plus 177 on crisis measures in 2024, and about 222 plus 135 in 2025. The bases differ, see the note.</desc>
+<rect width="820" height="330" fill="#ffffff"/>
+<text x="20" y="24" font-size="16" font-weight="600" fill="#1f2933">Protection money: recommended level and what was spent</text>
+<text x="20" y="42" font-size="12" fill="#4a5560">NOK million per year, nominal. Dark = ordinary measures, light = crisis measures.</text>
+<text x="200" y="85" font-size="13" fill="#1f2933" text-anchor="end">Recommended (NOU 2022: 3)</text>
+<rect x="210" y="64" width="600" height="32" fill="#c2410c"/>
+<text x="800" y="85" font-size="12" fill="#ffffff" text-anchor="end">1,500</text>
+<text x="200" y="135" font-size="13" fill="#1f2933" text-anchor="end">Level in 2022 (per NOU)</text>
+<rect x="210" y="114" width="120" height="32" fill="#c2410c"/>
+<text x="338" y="135" font-size="12" fill="#1f2933">just under 300</text>
+<text x="200" y="185" font-size="13" fill="#1f2933" text-anchor="end">NVE spent, 2024</text>
+<rect x="210" y="164" width="130" height="32" fill="#c2410c"/>
+<rect x="340" y="164" width="70.8" height="32" fill="#f59e0b"/>
+<text x="418.8" y="185" font-size="12" fill="#1f2933">325 + 177 crisis</text>
+<text x="200" y="235" font-size="13" fill="#1f2933" text-anchor="end">NVE spent, 2025</text>
+<rect x="210" y="214" width="88.8" height="32" fill="#c2410c"/>
+<rect x="298.8" y="214" width="54" height="32" fill="#f59e0b"/>
+<text x="360.8" y="235" font-size="12" fill="#1f2933">222 + 135 crisis</text>
+<line x1="210" y1="56" x2="210" y2="254" stroke="#4a5560" stroke-width="1"/>
+<text x="20" y="278" font-size="11" fill="#4a5560">Note: the bases differ. The NOU figures are state allocations for protecting existing buildings against all natural hazards.</text>
+<text x="20" y="294" font-size="11" fill="#4a5560">NVE figures are money spent on flood and landslide protection and environmental measures, including the local share. All hazards, not only quick clay.</text>
+<text x="20" y="314" font-size="11" fill="#4a5560">Sources: NOU 2022: 3 ch. 1.2; NVE Rapport 7/2025 and 7/2026. Chart: BoligStats, CC BY 4.0.</text>
+</svg>

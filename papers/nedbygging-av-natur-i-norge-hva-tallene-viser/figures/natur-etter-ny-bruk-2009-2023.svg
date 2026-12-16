@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 472" width="760" height="472" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="t">Hva ble naturen til, 2009–2023?</title><desc id="d">Utbygd natur etter type utbygging, km² over 15 år. Utvalgsbasert anslag med stor usikkerhet.. Grustak, steinbrudd, deponi: 116,3 km²; Næringsbebyggelse: 83,8 km²; Privat vei: 74,8 km²; Skogsvei og velteplass: 67,6 km²; Kraftlinje: 60,4 km²; Hyttebebyggelse: 52,3 km²; Boligbebyggelse: 51,4 km²; Skiløyper og golfbane: 37,9 km²; Offentlig vei: 36,1 km². Kilde: SSB og NIBIO, Notater 2024/23, tabell 6.2 (Landsskogtakseringen).</desc>
+<rect width="760" height="472" fill="#ffffff"/>
+<text x="20" y="32" font-size="18" font-weight="600" fill="#191919">Hva ble naturen til, 2009–2023?</text>
+<text x="20" y="54" font-size="13" fill="#666666">Utbygd natur etter type utbygging, km² over 15 år. Utvalgsbasert anslag med stor usikkerhet.</text>
+<line x1="250" y1="72" x2="250" y2="398" stroke="#666666" stroke-width="1"/>
+<text x="240" y="96.0" font-size="13" fill="#191919" text-anchor="end">Grustak, steinbrudd, deponi</text>
+<path d="M250,78 h416.0 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-416.0 z" fill="#257de0"/>
+<text x="678.0" y="96.0" font-size="13" fill="#191919">116,3</text>
+<text x="240" y="132.0" font-size="13" fill="#191919" text-anchor="end">Næringsbebyggelse</text>
+<path d="M250,114 h298.63112639724847 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-298.63112639724847 z" fill="#257de0"/>
+<text x="560.6311263972484" y="132.0" font-size="13" fill="#191919">83,8</text>
+<text x="240" y="168.0" font-size="13" fill="#191919" text-anchor="end">Privat vei</text>
+<path d="M250,150 h266.12897678417886 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-266.12897678417886 z" fill="#257de0"/>
+<text x="528.1289767841788" y="168.0" font-size="13" fill="#191919">74,8</text>
+<text x="240" y="204.0" font-size="13" fill="#191919" text-anchor="end">Skogsvei og velteplass</text>
+<path d="M250,186 h240.1272570937231 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-240.1272570937231 z" fill="#257de0"/>
+<text x="502.1272570937231" y="204.0" font-size="13" fill="#191919">67,6</text>
+<text x="240" y="240.0" font-size="13" fill="#191919" text-anchor="end">Kraftlinje</text>
+<path d="M250,222 h214.1255374032674 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-214.1255374032674 z" fill="#257de0"/>
+<text x="476.1255374032674" y="240.0" font-size="13" fill="#191919">60,4</text>
+<text x="240" y="276.0" font-size="13" fill="#191919" text-anchor="end">Hyttebebyggelse</text>
+<path d="M250,258 h184.8736027515047 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-184.8736027515047 z" fill="#257de0"/>
+<text x="446.8736027515047" y="276.0" font-size="13" fill="#191919">52,3</text>
+<text x="240" y="312.0" font-size="13" fill="#191919" text-anchor="end">Boligbebyggelse</text>
+<path d="M250,294 h181.62338779019777 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-181.62338779019777 z" fill="#257de0"/>
+<text x="443.62338779019774" y="312.0" font-size="13" fill="#191919">51,4</text>
+<text x="240" y="348.0" font-size="13" fill="#191919" text-anchor="end">Skiløyper og golfbane</text>
+<path d="M250,330 h132.87016337059327 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-132.87016337059327 z" fill="#257de0"/>
+<text x="394.8701633705933" y="348.0" font-size="13" fill="#191919">37,9</text>
+<text x="240" y="384.0" font-size="13" fill="#191919" text-anchor="end">Offentlig vei</text>
+<path d="M250,366 h126.36973344797937 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-126.36973344797937 z" fill="#257de0"/>
+<text x="388.36973344797934" y="384.0" font-size="13" fill="#191919">36,1</text>
+<text x="20" y="452" font-size="12" fill="#666666">Kilde: SSB og NIBIO, Notater 2024/23, tabell 6.2 (Landsskogtakseringen).</text></svg>

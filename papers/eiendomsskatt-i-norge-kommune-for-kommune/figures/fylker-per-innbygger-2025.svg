@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12">
+<title id="t">Eiendomsskatt per innbygger per fylke 2025</title>
+<desc id="d">Liggende søyler: eiendomsskatt fra boliger og fritidsboliger og fra annen eiendom per innbygger i hvert fylke i 2025. Kilde: SSB tabell 14674 og 07459, beregnet av BoligStats.</desc>
+<rect width="760" height="490" fill="#fff"/>
+<text x="20" y="24" font-size="16" font-weight="600">Eiendomsskatt per innbygger, fylke for fylke, 2025</text>
+<text x="20" y="42" fill="#666">Kroner per innbygger (folketall 1.1.2025). Kilde: SSB, tabell 14674 og 07459; beregnet av oss.</text>
+<line x1="150" x2="150" y1="56" y2="450" stroke="#ddd"/><text x="150" y="464" text-anchor="middle" fill="#666">0</text>
+<line x1="231.53846153846155" x2="231.53846153846155" y1="56" y2="450" stroke="#ddd"/><text x="231.53846153846155" y="464" text-anchor="middle" fill="#666">1000</text>
+<line x1="313.0769230769231" x2="313.0769230769231" y1="56" y2="450" stroke="#ddd"/><text x="313.0769230769231" y="464" text-anchor="middle" fill="#666">2000</text>
+<line x1="394.61538461538464" x2="394.61538461538464" y1="56" y2="450" stroke="#ddd"/><text x="394.61538461538464" y="464" text-anchor="middle" fill="#666">3000</text>
+<line x1="476.15384615384613" x2="476.15384615384613" y1="56" y2="450" stroke="#ddd"/><text x="476.15384615384613" y="464" text-anchor="middle" fill="#666">4000</text>
+<line x1="557.6923076923076" x2="557.6923076923076" y1="56" y2="450" stroke="#ddd"/><text x="557.6923076923076" y="464" text-anchor="middle" fill="#666">5000</text>
+<line x1="639.2307692307693" x2="639.2307692307693" y1="56" y2="450" stroke="#ddd"/><text x="639.2307692307693" y="464" text-anchor="middle" fill="#666">6000</text>
+<text x="142" y="74" text-anchor="end">Innlandet</text><rect x="150" y="63" width="258.2" height="16" fill="#2f6f8f"/><rect x="408.2" y="63" width="124.8" height="16" fill="#d98c3a"/><text x="538.9046153846155" y="75" fill="#666">4 696</text>
+<text x="142" y="100" text-anchor="end">Østfold</text><rect x="150" y="89" width="198.1" height="16" fill="#2f6f8f"/><rect x="348.1" y="89" width="89.6" height="16" fill="#d98c3a"/><text x="443.7492307692308" y="101" fill="#666">3 529</text>
+<text x="142" y="126" text-anchor="end">Møre og Romsdal</text><rect x="150" y="115" width="196.5" height="16" fill="#2f6f8f"/><rect x="346.5" y="115" width="181.6" height="16" fill="#d98c3a"/><text x="534.0938461538461" y="127" fill="#666">4 637</text>
+<text x="142" y="152" text-anchor="end">Telemark</text><rect x="150" y="141" width="196.1" height="16" fill="#2f6f8f"/><rect x="346.1" y="141" width="222.5" height="16" fill="#d98c3a"/><text x="574.6184615384616" y="153" fill="#666">5 134</text>
+<text x="142" y="178" text-anchor="end">Agder</text><rect x="150" y="167" width="187.1" height="16" fill="#2f6f8f"/><rect x="337.1" y="167" width="163.5" height="16" fill="#d98c3a"/><text x="506.61538461538464" y="179" fill="#666">4 300</text>
+<text x="142" y="204" text-anchor="end">Nordland</text><rect x="150" y="193" width="182.6" height="16" fill="#2f6f8f"/><rect x="332.6" y="193" width="231.5" height="16" fill="#d98c3a"/><text x="570.0523076923077" y="205" fill="#666">5 078</text>
+<text x="142" y="230" text-anchor="end">Trøndelag</text><rect x="150" y="219" width="179.3" height="16" fill="#2f6f8f"/><rect x="329.3" y="219" width="123.7" height="16" fill="#d98c3a"/><text x="458.99692307692305" y="231" fill="#666">3 716</text>
+<text x="142" y="256" text-anchor="end">Troms</text><rect x="150" y="245" width="159.7" height="16" fill="#2f6f8f"/><rect x="309.7" y="245" width="143.1" height="16" fill="#d98c3a"/><text x="458.83384615384614" y="257" fill="#666">3 714</text>
+<text x="142" y="282" text-anchor="end">Vestland</text><rect x="150" y="271" width="149.9" height="16" fill="#2f6f8f"/><rect x="299.9" y="271" width="219.5" height="16" fill="#d98c3a"/><text x="525.4507692307693" y="283" fill="#666">4 531</text>
+<text x="142" y="308" text-anchor="end">Finnmark</text><rect x="150" y="297" width="140.2" height="16" fill="#2f6f8f"/><rect x="290.2" y="297" width="365.3" height="16" fill="#d98c3a"/><text x="661.4569230769231" y="309" fill="#666">6 199</text>
+<text x="142" y="334" text-anchor="end">Buskerud</text><rect x="150" y="323" width="72.2" height="16" fill="#2f6f8f"/><rect x="222.2" y="323" width="90.3" height="16" fill="#d98c3a"/><text x="318.5876923076923" y="335" fill="#666">1 994</text>
+<text x="142" y="360" text-anchor="end">Oslo</text><rect x="150" y="349" width="71.9" height="16" fill="#2f6f8f"/><rect x="221.9" y="349" width="143.4" height="16" fill="#d98c3a"/><text x="371.3430769230769" y="361" fill="#666">2 641</text>
+<text x="142" y="386" text-anchor="end">Rogaland</text><rect x="150" y="375" width="46.8" height="16" fill="#2f6f8f"/><rect x="196.8" y="375" width="137.9" height="16" fill="#d98c3a"/><text x="340.6846153846154" y="387" fill="#666">2 265</text>
+<text x="142" y="412" text-anchor="end">Akershus</text><rect x="150" y="401" width="31.3" height="16" fill="#2f6f8f"/><rect x="181.3" y="401" width="47.4" height="16" fill="#d98c3a"/><text x="234.68461538461537" y="413" fill="#666">965</text>
+<text x="142" y="438" text-anchor="end">Vestfold</text><rect x="150" y="427" width="27.8" height="16" fill="#2f6f8f"/><rect x="177.8" y="427" width="0.0" height="16" fill="#d98c3a"/><text x="183.80461538461537" y="439" fill="#666">341</text>
+<rect x="150" y="474" width="12" height="12" fill="#2f6f8f"/><text x="168" y="484">Boliger og fritidsboliger</text><rect x="350" y="474" width="12" height="12" fill="#d98c3a"/><text x="368" y="484">Annen eiendom (tallet er totalen)</text>
+</svg>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sjekk arbeidsavtalen: hva skal stå i en arbeidskontrakt etter arbeidsmiljøloven § 14-6</title>
+  <meta name="description" content="Gratis sjekkliste for arbeidsavtale og arbeidskontrakt: se hva som mangler etter arbeidsmiljøloven § 14-6, når fristen var, og få en ferdig e-post til arbeidsgiver.">
+  <meta property="og:title" content="Har arbeidsavtalen din alt den skal ha? Sjekk den mot loven">
+  <meta property="og:description" content="Kryss av for hva som står i arbeidsavtalen din, og se hva som mangler etter arbeidsmiljøloven § 14-6. Lager en høflig e-post til arbeidsgiver. Alt skjer i nettleseren.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Har arbeidsavtalen din alt den skal ha? Sjekk den mot loven",
+    "description": "Sjekkliste for arbeidstakere: hva en skriftlig arbeidsavtale minst skal inneholde etter arbeidsmiljøloven § 14-6, fristen i § 14-5, og en e-post til arbeidsgiver om det som mangler.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Alle med nettleser",
+    "inLanguage": "nb",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+    "publisher": { "@type": "Organization", "name": "BoligStats", "url": "https://boligstats.no" },
+    "license": "https://opensource.org/licenses/MIT"
+  }
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Har arbeidsavtalen din alt den skal ha?</h1>
+  <p class="ingress">Kryss av for hva som står i arbeidsavtalen din, så viser verktøyet hva som mangler etter arbeidsmiljøloven § 14-6 og når avtalen skulle vært klar. Mangler noe, får du en høflig e-post til arbeidsgiveren. Alt skjer i nettleseren din. Ingenting sendes noe sted, og ingenting lagres.</p>
+  <p class="merk">Verktøyet sjekker bare om punktene loven krever står i avtalen. Det sjekker ikke om innholdet er rimelig eller lovlig.</p>
+
+  <form id="skjema" novalidate>
+    <fieldset>
+      <legend>Om jobben</legend>
+
+      <label for="start">Startdato</label>
+      <input type="date" id="start" name="start" min="1990-01-01" max="2100-12-31">
+
+      <fieldset class="valg">
+        <legend>Har du fått en skriftlig arbeidsavtale?</legend>
+        <label><input type="radio" name="harAvtale" value="ja" checked> Ja</label>
+        <label><input type="radio" name="harAvtale" value="nei"> Nei, ikke ennå</label>
+      </fieldset>
+
+      <fieldset class="valg">
+        <legend>Hvor lenge skal jobben vare?</legend>
+        <label><input type="radio" name="varighet" value="lang" checked> Mer enn én måned, eller fast</label>
+        <label><input type="radio" name="varighet" value="kort"> Én måned eller kortere</label>
+      </fieldset>
+
+      <fieldset class="valg">
+        <legend>Er du midlertidig ansatt (for eksempel vikar)?</legend>
+        <label><input type="radio" name="midlertidig" value="nei" checked> Nei, fast</label>
+        <label><input type="radio" name="midlertidig" value="ja"> Ja, midlertidig</label>
+      </fieldset>
+
+      <fieldset class="valg">
+        <legend>Har du prøvetid?</legend>
+        <label><input type="radio" name="provetid" value="ja"> Ja</label>
+        <label><input type="radio" name="provetid" value="nei"> Nei</label>
+        <label><input type="radio" name="provetid" value="vet-ikke" checked> Vet ikke</label>
+      </fieldset>
+
+      <fieldset class="valg">
+        <legend>Er du ansatt i et bemanningsbyrå og leid ut til en annen bedrift?</legend>
+        <label><input type="radio" name="utleid" value="nei" checked> Nei</label>
+        <label><input type="radio" name="utleid" value="ja"> Ja</label>
+      </fieldset>
+    </fieldset>
+
+    <fieldset id="sjekkliste">
+      <legend>Hva står i avtalen din?</legend>
+      <p class="hjelp">Ha avtalen foran deg og gå gjennom punktene. Punktene merket «kan vise til lov eller tariffavtale» er oppfylt også når avtalen bare viser til loven, en forskrift eller tariffavtalen (§ 14-6 andre ledd).</p>
+      <div id="punkter"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Til e-posten (valgfritt)</legend>
+      <label for="navn">Navnet ditt</label>
+      <input type="text" id="navn" name="navn" autocomplete="name">
+      <label for="arbeidsgiver">Arbeidsgiver eller leder</label>
+      <input type="text" id="arbeidsgiver" name="arbeidsgiver" autocomplete="organization">
+      <label for="sprak">Språk i e-posten</label>
+      <select id="sprak" name="sprak">
+        <option value="nb" selected>Bokmål</option>
+        <option value="en">Engelsk (English)</option>
+      </select>
+    </fieldset>
+
+    <div class="knapper">
+      <button type="submit">Sjekk avtalen</button>
+    </div>
+  </form>
+
+  <section id="resultat" aria-live="polite"></section>
+
+  <section id="brev-del" hidden>
+    <h2>E-post til arbeidsgiver</h2>
+    <p>Les gjennom e-posten. Lim den inn i e-postprogrammet ditt og endre det du vil før du sender. Ta vare på en kopi.</p>
+    <label for="brev">E-posten</label>
+    <textarea id="brev" rows="16" readonly></textarea>
+    <pre id="brev-utskrift" aria-hidden="true"></pre>
+    <div class="knapper">
+      <button type="button" id="kopier">Kopier tekst</button>
+      <button type="button" id="skriv-ut" class="sekundaer">Skriv ut</button>
+    </div>
+    <p id="kopier-status" class="status" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Slik leser du resultatet</h2>
+    <ul>
+      <li><strong>Mangler:</strong> du fant ikke punktet i avtalen. Arbeidsgiver skal lage avtalen (§ 14-5), så det er arbeidsgiver som må rette den. Du har rett til hjelp fra en tillitsvalgt eller en annen representant, både når avtalen lages og når den endres.</li>
+      <li><strong>Ikke sjekket:</strong> du har ikke svart på punktet ennå. Det kommer ikke med i e-posten.</li>
+      <li><strong>Mangler det at jobben er midlertidig,</strong> skal det legges til grunn at du er fast ansatt, hvis ikke arbeidsgiver gjør noe annet «overveiende sannsynlig», som loven sier (§ 14-6 tredje ledd).</li>
+      <li><strong>Mangler stillingens omfang</strong> (hvor mye du jobber), er det din påstand om omfanget som legges til grunn, hvis ikke arbeidsgiver gjør noe annet «overveiende sannsynlig», som loven sier (§ 14-6 fjerde ledd).</li>
+      <li><strong>Begynte du før 1. juli 2024,</strong> trenger avtalen din ikke å følge de nye kravene av seg selv. Ber du om det, skal arbeidsgiver oppdatere den senest to måneder etter at forespørselen er mottatt (overgangsregel i lov 15. desember 2023 nr. 88 del III). Endrer jobben seg (ny stilling, flere timer, nye oppgaver), skal avtalen oppdateres senest den dagen endringen gjelder fra (§ 14-8).</li>
+      <li><strong>Hvis det ikke ordner seg:</strong> snakk med tillitsvalgt eller fagforeningen din. Arbeidstilsynet kan ikke vurdere den enkelte avtalen, men kan gi arbeidsgiver pålegg om å lage en arbeidsavtale som følger loven. En muntlig avtale gjelder også, men det er lettere å bli uenige om hva som ble avtalt.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Forutsetninger og kilder</h2>
+    <ul>
+      <li>Hva avtalen skal inneholde: <a href="https://lovdata.no/lov/2005-06-17-62/§14-6">arbeidsmiljøloven § 14-6</a>, bokstav a til q, slik den lyder fra 1. juli 2024. Fristene: <a href="https://lovdata.no/lov/2005-06-17-62/§14-5">§ 14-5</a>. Endringer: <a href="https://lovdata.no/lov/2005-06-17-62/§14-8">§ 14-8</a>. Sjekket 2026-12-16.</li>
+      <li>Endringene kom med <a href="https://lovdata.no/dokument/LTI/lov/2023-12-15-88">lov 15. desember 2023 nr. 88</a> (i kraft 1. juli 2024), som også har overgangsregelen for avtaler fra før. Lovendringen gjennomførte EUs direktiv om tydelige og forutsigbare arbeidsvilkår, (EU) 2019/1152 (<a href="https://www.regjeringen.no/no/dokumenter/horing-forslag-til-endringer-i-arbeidsmiljoloven-og-statsansatteloven-mv.-for-a-sikre-arbeidstakere-mer-tydelige-og-forutsigbare-arbeidsvilkar-gjennomforing-av-direktiv-eu-20191152/id2920934/">regjeringen.no, høringen</a>). Sjekket 2026-12-16.</li>
+      <li>Forklaringene av punktene, at Arbeidstilsynet kan gi pålegg, og at fristen før 1. juli 2024 var én måned: <a href="https://www.arbeidstilsynet.no/lonn-og-ansettelse/arbeidsavtale/">Arbeidstilsynet om arbeidsavtale</a>. Sjekket 2026-12-16.</li>
+      <li>Fristen regnes slik: mer enn én måned gir startdato pluss sju dager. Én måned eller kortere, eller utleie fra bemanningsforetak, gir startdatoen selv. Loven sier «kortere enn en måned», Arbeidstilsynet «inntil én måned»; verktøyet bruker det siste. To måneder regnes til samme dato to måneder senere, eller siste dag i måneden hvis datoen ikke finnes. Det er vår måte å regne på, ikke noe loven sier ord for ord.</li>
+      <li>Startet du før 1. juli 2024 uten avtale, viser verktøyet fristen etter de eldre reglene (én måned) bare som en grov pekepinn.</li>
+      <li>Ikke med: utenlandsarbeid i mer enn fire uker (§ 14-7 krever mer), tariffavtaler som krever mer enn loven, og egne regler i statsansatteloven (som ble endret i samme lov). E-posten finnes på bokmål og engelsk.</li>
+      <li>Arbeidstilsynet har <a href="https://www.arbeidstilsynet.no/lonn-og-ansettelse/arbeidsavtale/maler-for-arbeidsavtaler/">maler for arbeidsavtale på flere språk</a>, og sidene om arbeidsavtale på <a href="https://www.arbeidstilsynet.no/en/pay-and-engagement-of-employees/contract-of-employment/">engelsk</a> og <a href="https://www.arbeidstilsynet.no/pl/zatrudnienie/umowa-o-prac/">polsk</a>.</li>
+    </ul>
+    <p class="merk">Dette er ikke juridisk rådgivning. Verktøyet sammenligner svarene dine med lovteksten. Les <a href="https://lovdata.no/lov/2005-06-17-62/§14-6">arbeidsmiljøloven § 14-6</a>, eller spør tillitsvalgt, fagforening eller advokat om din avtale.</p>
+  </section>
+</main>
+<footer>
+  <p>Et gratis verktøy fra <a href="https://boligstats.no">BoligStats</a> · <a href="https://github.com/glumbis/BoligStats-Opensource/tree/main/tools/arbeidsavtale-sjekk">Kildekode (MIT)</a></p>
+</footer>
+</body>
+</html>

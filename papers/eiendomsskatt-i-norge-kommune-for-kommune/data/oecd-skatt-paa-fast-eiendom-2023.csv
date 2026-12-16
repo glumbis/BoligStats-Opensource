@@ -1,0 +1,8 @@
+# Kilde: OECD Revenue Statistics, Comparative tax revenues (dataflow OECD.CTP.TPS DSD_REV_COMP_OECD@DF_RSOECD), kategori 4100 Recurrent taxes on immovable property, offentlig forvaltning i alt (S13), prosent av BNP, 2023. Hentet 2026-12-16 fra https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_OECD@DF_RSOECD,/NOR+SWE+DNK+FIN+DEU+GBR......?startPeriod=2023&endPeriod=2023 Lisens og gjenbruk: OECDs vilkår, https://www.oecd.org/en/about/terms-conditions.html. Oppgi «Kilde: OECD Revenue Statistics».
+land,landkode,lopende_skatt_paa_fast_eiendom_prosent_av_bnp_2023
+Norge,NOR,0.33
+Sverige,SWE,0.65
+Finland,FIN,0.77
+Danmark,DNK,1.21
+Tyskland,DEU,0.37
+Storbritannia,GBR,2.74

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inneklemte dager og røde dager 2027 – ferieplanlegger: flest fridager for færrest feriedager</title>
+  <meta name="description" content="Gratis ferieplanlegger: se røde dager og inneklemte dager for 2027 og andre år, og få forslag til hvilke dager du bør ta fri for å få lengst mulig fri. Last ned som kalender.">
+  <meta property="og:title" content="Ferieplanleggeren: flest fridager for færrest feriedager">
+  <meta property="og:description" content="Røde dager, inneklemte dager og et forslag til hvilke dager du bør ta fri. Gratis, og alt regnes i nettleseren din.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Ferieplanleggeren: inneklemte dager og røde dager",
+    "description": "Regner ut røde dager og inneklemte dager for et år og foreslår hvilke dager du bør ta fri for å få flest sammenhengende fridager.",
+    "inLanguage": "nb",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Alle (nettleser)",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+    "license": "https://opensource.org/licenses/MIT",
+    "publisher": { "@type": "Organization", "name": "BoligStats", "url": "https://boligstats.no" }
+  }
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Ferieplanleggeren: flest fridager for færrest feriedager</h1>
+  <p class="ingress">Velg år og hvor mange feriedager du vil bruke. Verktøyet finner de røde dagene og foreslår hvilke dager du bør ta fri for å få de lengste friperiodene. Alt regnes i nettleseren din, og ingenting du skriver sendes noe sted.</p>
+
+  <form id="skjema" novalidate>
+    <div class="felt">
+      <label for="aar">År</label>
+      <input id="aar" name="aar" type="number" inputmode="numeric" min="1947" max="2200" step="1" required>
+    </div>
+    <div class="felt">
+      <label for="feriedager">Feriedager du vil bruke</label>
+      <input id="feriedager" name="feriedager" type="number" inputmode="numeric" min="0" max="60" step="1" value="7" required aria-describedby="feriedager-hjelp">
+      <p class="hjelp" id="feriedager-hjelp">Etter loven har du 25 virkedager ferie i året. Har du tatt 18 i sommerferien, har du 7 igjen.</p>
+    </div>
+    <div class="felt">
+      <label for="perioder">Høyst så mange friperioder</label>
+      <input id="perioder" name="perioder" type="number" inputmode="numeric" min="1" max="12" step="1" value="3" required aria-describedby="perioder-hjelp">
+      <p class="hjelp" id="perioder-hjelp">Færre perioder gir lengre fri hver gang.</p>
+    </div>
+    <fieldset class="felt">
+      <legend>Hvordan telles feriedagene hos deg?</legend>
+      <label class="valg"><input type="radio" name="telling" value="virkedager" checked> Virkedager, mandag–lørdag (slik ferieloven teller)</label>
+      <label class="valg"><input type="radio" name="telling" value="arbeidsdager"> Arbeidsdager, mandag–fredag (hvis arbeidsgiveren din teller slik)</label>
+    </fieldset>
+    <div class="felt">
+      <label class="valg"><input type="checkbox" id="aftenerFri" name="aftenerFri"> Jeg har fri julaften og nyttårsaften</label>
+    </div>
+    <div class="felt">
+      <label for="fra">Planlegg fra (valgfritt)</label>
+      <input id="fra" name="fra" type="date" aria-describedby="fra-hjelp">
+      <p class="hjelp" id="fra-hjelp">Står den tom, planlegger vi fra 1. januar, eller fra i dag hvis du velger året vi er i.</p>
+    </div>
+    <button type="submit">Lag ferieplan</button>
+  </form>
+
+  <section id="resultat" aria-live="polite" aria-atomic="false">
+    <p id="feil" class="feil" role="alert" hidden></p>
+    <div id="plan" hidden>
+      <h2 id="plan-tittel">Ferieplanen</h2>
+      <p id="sammendrag" class="sammendrag"></p>
+      <ol id="perioder-liste" class="perioder"></ol>
+      <p class="merk">Planen viser hvor du får flest dager fri samlet for dagene du har. Fridager rett før og etter (helg og røde dager) er regnet med. Spør arbeidsgiveren tidlig: blir dere ikke enige, bestemmer arbeidsgiveren når ferien tas (<a href="https://lovdata.no/lov/1988-04-29-21/§6">ferieloven § 6</a>).</p>
+      <div class="knapper">
+        <button type="button" id="kopier">Kopier tekst</button>
+        <button type="button" id="ics">Last ned kalender (.ics)</button>
+        <button type="button" id="skriv">Skriv ut</button>
+        <span id="kopiert" class="status" aria-live="polite"></span>
+      </div>
+
+      <h2 id="rode-tittel">Røde dager</h2>
+      <p id="rode-sammendrag"></p>
+      <div class="tabell">
+        <table>
+          <thead><tr><th scope="col">Dato</th><th scope="col">Dag</th><th scope="col">Helligdag</th></tr></thead>
+          <tbody id="rode-liste"></tbody>
+        </table>
+      </div>
+
+      <h2>Inneklemte dager</h2>
+      <p>En inneklemt dag er en arbeidsdag med fri både dagen før og dagen etter. Én feriedag gir da minst tre dager fri.</p>
+      <ul id="inneklemte-liste"></ul>
+    </div>
+  </section>
+
+  <section class="kilder">
+    <h2>Slik regner verktøyet</h2>
+    <ul>
+      <li>Alle lørdager, søndager og røde dager regnes som fri. Påsken regnes ut for hvert år. Kristi himmelfartsdag er 39 dager etter 1. påskedag, og 1. pinsedag er 49 dager etter.</li>
+      <li>En friperiode er alle dagene du har fri på rad: feriedagene du tar ut, og helg og røde dager rett før og etter.</li>
+      <li>Verktøyet prøver alle mulige planer og velger den som gir flest dager fri til sammen, med høyst det antallet perioder du har valgt. Gir to planer like mange dager, velges den som bruker færrest feriedager.</li>
+      <li><strong>Virkedager:</strong> Ferieloven regner ferie i virkedager, det vil si alle dager unntatt søndager og røde dager. En lørdag midt i ferien teller derfor som en feriedag. En hel uke fri koster 6 virkedager. Teller arbeidsgiveren din arbeidsdager (mandag–fredag), koster samme uke 5. Velg det som gjelder hos deg.</li>
+      <li>Julaften og nyttårsaften er ikke røde dager etter loven. Etter arbeidsmiljøloven skal du som hovedregel ha fri fra kl. 15 på julaften. Har du fri hele dagen etter avtale, kryss av.</li>
+      <li>Ferieåret er kalenderåret. En periode i romjula kan likevel fortsette inn i 1. januar neste år.</li>
+    </ul>
+
+    <h2>Forutsetninger og kilder</h2>
+    <p>Reglene ble sjekket 16. desember 2026.</p>
+    <ul>
+      <li>Helligdagene: <a href="https://lovdata.no/lov/1995-02-24-12/§2">helligdagsfredloven § 2</a> (Lovdata).</li>
+      <li>1. og 17. mai: <a href="https://lovdata.no/dokument/NL/lov/1947-04-26-1">lov om 1. og 17. mai som høgtidsdager § 1</a> (Lovdata).</li>
+      <li>25 virkedager ferie, 6 ekstra fra året du fyller 60, og hva en virkedag er: <a href="https://lovdata.no/lov/1988-04-29-21/§5">ferieloven § 5</a>.</li>
+      <li>Hvem bestemmer når ferien tas, og varsel senest to måneder før: <a href="https://lovdata.no/lov/1988-04-29-21/§6">ferieloven § 6</a>.</li>
+      <li>Rett til 18 virkedager hovedferie mellom 1. juni og 30. september, og resten samlet: <a href="https://lovdata.no/lov/1988-04-29-21/§7">ferieloven § 7</a>.</li>
+      <li>Ferieåret er kalenderåret: <a href="https://lovdata.no/lov/1988-04-29-21/§4">ferieloven § 4</a>.</li>
+      <li>Fri fra kl. 15 på jul-, påske- og pinseaften: <a href="https://lovdata.no/lov/2005-06-17-62/§10-10">arbeidsmiljøloven § 10-10</a>.</li>
+      <li>Påsken, Kristi himmelfart og pinse: Store norske leksikon om <a href="https://snl.no/påske">påske</a>, <a href="https://snl.no/Kristi_himmelfartsdag">Kristi himmelfartsdag</a> og <a href="https://snl.no/pinse">pinse</a>.</li>
+    </ul>
+    <p>Verktøyet tar ikke hensyn til tariffavtaler, turnus, deltid eller ferie du har spart fra året før. Det vet ikke hvilke dager arbeidsplassen din er stengt.</p>
+    <p class="ikke-rad">Dette er et hjelpemiddel, ikke juridisk rådgivning. Sjekk arbeidsavtalen eller tariffavtalen din, og les <a href="https://lovdata.no/dokument/NL/lov/1988-04-29-21">ferieloven</a> på Lovdata.</p>
+  </section>
+</main>
+<footer>
+  <p>Et gratis verktøy fra <a href="https://boligstats.no">BoligStats</a> · <a href="https://github.com/glumbis/BoligStats-Opensource/tree/main/tools/inneklemte-dager-ferieplanlegger">Kildekode (MIT)</a></p>
+</footer>
+</body>
+</html>

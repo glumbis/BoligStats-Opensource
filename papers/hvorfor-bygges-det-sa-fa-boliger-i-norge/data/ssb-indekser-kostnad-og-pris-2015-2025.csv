@@ -1,0 +1,14 @@
+# Kilder: SSB tabell 08650 (byggekostnadsindeks for boliger, 2015=100), 07230 (prisindeks brukte boliger, hele landet), 11386 (prisindeks nye boliger, snitt av fire kvartaler), 03014 (KPI). Hentet 2026-12-16 fra https://www.ssb.no/statbank/table/08650 , /07230 , /11386 , /03014
+# Lisens: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), Statistisk sentralbyraa (SSB), se https://www.ssb.no/diverse/lisens. Beregninger: BoligStats.
+ar,"Byggekostnad, materialer","Byggekostnad, i alt","Byggekostnad, arbeidskraft","Pris, nye boliger","Pris, brukte boliger","Konsumpriser (KPI)"
+2015,100,100,100,100,100,100
+2016,103.1,102.5,101.7,107.1,107,103.6
+2017,106.2,105.2,104,112.7,112.4,105.5
+2018,109.9,108.7,107,115.2,114,108.4
+2019,113,111.6,109.9,122.5,116.8,110.8
+2020,116.7,114.3,112.6,129.2,121.8,112.2
+2021,135.9,124.3,115.5,138.3,134.5,116.1
+2022,157.3,135.1,119.2,148,141.6,122.8
+2023,165.6,141.1,124.1,154.8,140.8,129.6
+2024,173.1,146.4,128.6,161.5,144.6,133.6
+2025,181.8,152.7,133.6,170.2,152.5,137.7

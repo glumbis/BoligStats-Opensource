@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 352" width="820" height="352" role="img" aria-labelledby="t2 d2" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="t2">How households live, 2025: freeholders, cooperative shareholders and tenants</title>
+<desc id="d2">Per cent of households in 2025. Whole country 59.2 freeholder, 13.5 part or share holder, 27.3 tenant. Oslo 35.3, 30.9, 33.8. Akershus 67.0, 8.9, 24.1. Bergen 45.8, 22.5, 31.7. Trondheim 45.9, 20.3, 33.7.</desc>
+<rect width="820" height="352" fill="#ffffff"/>
+<text x="20" y="24" font-size="16" font-weight="600" fill="#1f2933">How households live, 2025</text>
+<text x="20" y="42" font-size="12" fill="#4a5560">Per cent of households by tenure</text>
+<text x="130" y="81.0" font-size="13" fill="#1f2933" text-anchor="end">Whole country</text>
+<rect x="140.0" y="60" width="384.8" height="34" fill="#c2410c"/>
+<text x="332.4" y="81.0" font-size="12" fill="#ffffff" text-anchor="middle">59.2</text>
+<rect x="524.8" y="60" width="87.8" height="34" fill="#f59e0b"/>
+<text x="568.7" y="81.0" font-size="12" fill="#1f2933" text-anchor="middle">13.5</text>
+<rect x="612.6" y="60" width="177.5" height="34" fill="#94a3b8"/>
+<text x="701.3" y="81.0" font-size="12" fill="#1f2933" text-anchor="middle">27.3</text>
+<text x="130" y="129.0" font-size="13" fill="#1f2933" text-anchor="end">Oslo</text>
+<rect x="140.0" y="108" width="229.4" height="34" fill="#c2410c"/>
+<text x="254.7" y="129.0" font-size="12" fill="#ffffff" text-anchor="middle">35.3</text>
+<rect x="369.4" y="108" width="200.8" height="34" fill="#f59e0b"/>
+<text x="469.9" y="129.0" font-size="12" fill="#1f2933" text-anchor="middle">30.9</text>
+<rect x="570.3" y="108" width="219.7" height="34" fill="#94a3b8"/>
+<text x="680.1" y="129.0" font-size="12" fill="#1f2933" text-anchor="middle">33.8</text>
+<text x="130" y="177.0" font-size="13" fill="#1f2933" text-anchor="end">Akershus</text>
+<rect x="140.0" y="156" width="435.5" height="34" fill="#c2410c"/>
+<text x="357.8" y="177.0" font-size="12" fill="#ffffff" text-anchor="middle">67.0</text>
+<rect x="575.5" y="156" width="57.9" height="34" fill="#f59e0b"/>
+<text x="604.4" y="177.0" font-size="12" fill="#1f2933" text-anchor="middle">8.9</text>
+<rect x="633.4" y="156" width="156.7" height="34" fill="#94a3b8"/>
+<text x="711.7" y="177.0" font-size="12" fill="#1f2933" text-anchor="middle">24.1</text>
+<text x="130" y="225.0" font-size="13" fill="#1f2933" text-anchor="end">Bergen</text>
+<rect x="140.0" y="204" width="297.7" height="34" fill="#c2410c"/>
+<text x="288.9" y="225.0" font-size="12" fill="#ffffff" text-anchor="middle">45.8</text>
+<rect x="437.7" y="204" width="146.2" height="34" fill="#f59e0b"/>
+<text x="510.8" y="225.0" font-size="12" fill="#1f2933" text-anchor="middle">22.5</text>
+<rect x="584.0" y="204" width="206.1" height="34" fill="#94a3b8"/>
+<text x="687.0" y="225.0" font-size="12" fill="#1f2933" text-anchor="middle">31.7</text>
+<text x="130" y="273.0" font-size="13" fill="#1f2933" text-anchor="end">Trondheim</text>
+<rect x="140.0" y="252" width="298.3" height="34" fill="#c2410c"/>
+<text x="289.2" y="273.0" font-size="12" fill="#ffffff" text-anchor="middle">45.9</text>
+<rect x="438.3" y="252" width="132.0" height="34" fill="#f59e0b"/>
+<text x="504.3" y="273.0" font-size="12" fill="#1f2933" text-anchor="middle">20.3</text>
+<rect x="570.3" y="252" width="219.1" height="34" fill="#94a3b8"/>
+<text x="679.8" y="273.0" font-size="12" fill="#1f2933" text-anchor="middle">33.7</text>
+<rect x="140" y="304" width="12" height="12" fill="#c2410c"/>
+<text x="158" y="315" font-size="12" fill="#1f2933">Freeholder (selveier)</text>
+<rect x="327" y="304" width="12" height="12" fill="#f59e0b"/>
+<text x="345" y="315" font-size="12" fill="#1f2933">Part/share holder (borettslag etc.)</text>
+<rect x="612" y="304" width="12" height="12" fill="#94a3b8"/>
+<text x="630" y="315" font-size="12" fill="#1f2933">Tenant</text>
+<text x="20" y="342" font-size="11" fill="#4a5560">Source: Statistics Norway (SSB), StatBank table 14891, revised series published 14 September 2026.</text>
+</svg>

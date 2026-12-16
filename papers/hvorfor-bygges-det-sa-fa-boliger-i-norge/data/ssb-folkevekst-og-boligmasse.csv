@@ -1,0 +1,11 @@
+# Kilder: SSB tabell 06913 (folketilvekst i året) og 06265 (boliger 1. januar, alle bygningstyper summert), hele landet. Hentet 2026-12-16 fra https://www.ssb.no/statbank/table/06913 og /06265
+# Lisens: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), Statistisk sentralbyraa (SSB), se https://www.ssb.no/diverse/lisens. Beregninger: BoligStats.
+# endring_boligmasse = boliger 1.1. året etter minus boliger 1.1. samme år.
+ar,folketilvekst,endring_boligmasse,personer_per_ny_bolig
+2019,39368,28885,1.36
+2020,23789,27798,0.86
+2021,33901,28669,1.18
+2022,63714,27794,2.29
+2023,61219,26581,2.30
+2024,44137,22861,1.93
+2025,33060,18761,1.76

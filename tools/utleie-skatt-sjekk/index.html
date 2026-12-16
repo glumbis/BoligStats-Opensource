@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skatt på utleie av bolig og hytte: sjekk om du må skatte (Airbnb, sokkel, hytte)</title>
+  <meta name="description" content="Gratis sjekk av skatt på utleie: skattefri utleie av del av egen bolig, 20 000-kronersregelen, korttidsutleie og Airbnb, hytteutleie og sekundærbolig. Med anslag på skatten.">
+  <meta property="og:title" content="Leier du ut? Sjekk om du må skatte, og av hvor mye">
+  <meta property="og:description" content="Svar på noen spørsmål om utleien av boligen, sokkelen eller hytta, og se hvilken skatteregel som gjelder og et anslag på skatten. Gratis, og ingenting forlater nettleseren.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Skatt på utleie: sjekk om du må skatte",
+    "description": "Finner skatteregelen for utleie av egen bolig, del av bolig, korttidsutleie, fritidsbolig og sekundærbolig etter skatteloven § 7-2, og anslår skatten.",
+    "inLanguage": "nb",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Alle med nettleser",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+    "license": "https://opensource.org/licenses/MIT",
+    "publisher": { "@type": "Organization", "name": "BoligStats", "url": "https://boligstats.no" }
+  }
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Leier du ut? Sjekk om du må skatte, og av hvor mye</h1>
+  <p class="ingress">Svar på noen spørsmål om utleien, så ser du hvilken regel i skatteloven som gjelder, og et anslag på skatten. Alt skjer i nettleseren din: ingenting du skriver, sendes noe sted eller lagres.</p>
+  <p class="merk">Svaret er et anslag ut fra det du oppgir. Det gjelder utleie som privatperson, ikke utleie som drives som næring.</p>
+
+  <form id="skjema" novalidate>
+    <div class="felt">
+      <label for="aar">Inntektsår</label>
+      <select id="aar" name="aar">
+        <option value="2026">2026</option>
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+      </select>
+    </div>
+
+    <fieldset>
+      <legend>Hva leier du ut?</legend>
+      <div class="valg"><input type="radio" name="hva" id="h-egenBolig" value="egenBolig"><label for="h-egenBolig">Boligen jeg bor i, hele eller en del av den (for eksempel en sokkel, en hybel eller hele boligen mens jeg er borte)</label></div>
+      <div class="valg"><input type="radio" name="hva" id="h-fritid" value="fritid"><label for="h-fritid">Hytte eller fritidsbolig som jeg også bruker selv</label></div>
+      <div class="valg"><input type="radio" name="hva" id="h-annen" value="annen"><label for="h-annen">Bolig eller hytte jeg ikke bruker selv (sekundærbolig, utleiehytte eller et hus med tre eller flere familieleiligheter, en flermannsbolig)</label></div>
+    </fieldset>
+
+    <div data-hva="egenBolig" hidden>
+      <p class="hjelp">Skriv inn leie for hele boligen for hele året. Leier du ut gjennom en formidler, bruk beløpet før formidlerens provisjon, men uten gebyrer gjesten betaler til formidleren. Strøm og vask gjesten betaler for, regnes med.</p>
+      <div class="felt">
+        <label for="kortInntekt">Leie fra leieforhold under 30 dager (kr i året)</label>
+        <input type="text" id="kortInntekt" name="kortInntekt" inputmode="decimal" autocomplete="off">
+        <p class="hjelp">Korttidsutleie, for eksempel via Airbnb. La feltet stå tomt hvis du ikke har det.</p>
+      </div>
+      <div class="felt">
+        <label for="langInntekt">Leie fra leieforhold på 30 dager eller mer (kr i året)</label>
+        <input type="text" id="langInntekt" name="langInntekt" inputmode="decimal" autocomplete="off">
+        <p class="hjelp">Vanlig utleie, for eksempel av en sokkelleilighet. La feltet stå tomt hvis du ikke har det.</p>
+      </div>
+
+      <fieldset data-lang hidden>
+        <legend>Hvor stor del av boligen leier du ut på langtid?</legend>
+        <p class="hjelp">Delene regnes etter <strong>utleieverdi</strong>: hva hver del ville gitt i leie, ikke bare kvadratmeter.</p>
+        <div class="valg"><input type="radio" name="utleidDel" id="u-halv" value="halvEllerMindre"><label for="u-halv">Halvparten eller mindre. Jeg bruker minst halvparten selv.</label></div>
+        <div class="valg"><input type="radio" name="utleidDel" id="u-mer" value="merEnnHalv"><label for="u-mer">Mer enn halvparten, eller hele boligen</label></div>
+        <div class="valg"><input type="radio" name="utleidDel" id="u-regn" value="regnUt"><label for="u-regn">Vet ikke. Regn ut for meg.</label></div>
+      </fieldset>
+
+      <div class="rad" data-del="regnUt" hidden>
+        <div class="felt">
+          <label for="leieverdiEgen">Hva delen du bruker selv, ville gitt i leie (kr per måned)</label>
+          <input type="text" id="leieverdiEgen" name="leieverdiEgen" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="felt">
+          <label for="leieverdiUtleid">Hva delen du leier ut, gir i leie (kr per måned)</label>
+          <input type="text" id="leieverdiUtleid" name="leieverdiUtleid" inputmode="decimal" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="felt" data-del="merEnnHalv regnUt" hidden>
+        <label for="langInntektStorDel">Av langtidsleien: hvor mye gjelder perioden da mer enn halvparten var utleid? <span class="valgfritt">(valgfritt)</span></label>
+        <input type="text" id="langInntektStorDel" name="langInntektStorDel" inputmode="decimal" autocomplete="off">
+        <p class="hjelp">20 000-kronersgrensen måles bare mot leien fra den perioden. Står feltet tomt, regner vi med all langtidsleie.</p>
+      </div>
+    </div>
+
+    <div class="felt" data-hva="fritid annen" hidden>
+      <label for="inntekt">Leieinntekt i året (kr)</label>
+      <input type="text" id="inntekt" name="inntekt" inputmode="decimal" autocomplete="off">
+      <p class="hjelp">For hele boligen eller hytta. Bruk beløpet før formidlerens provisjon.</p>
+    </div>
+
+    <div class="felt" data-hva="egenBolig annen" hidden>
+      <label for="kostnader">Kostnader til utleien i året (kr) <span class="valgfritt">(valgfritt)</span></label>
+      <input type="text" id="kostnader" name="kostnader" inputmode="decimal" autocomplete="off">
+      <p class="hjelp">For eksempel kommunale avgifter, forsikring, vedlikehold og annonser for den utleide delen. Brukes bare når leien skattlegges etter vanlige regler. Ved korttidsutleie av egen bolig og hytte får du ikke fradrag for kostnader.</p>
+    </div>
+
+    <details>
+      <summary>Flere valg <span class="valgfritt">(eier sammen med andre, Nord-Norge)</span></summary>
+      <div class="rad">
+        <div class="felt">
+          <label for="eierandel">Din eierandel (%)</label>
+          <input type="text" id="eierandel" name="eierandel" inputmode="decimal" autocomplete="off" placeholder="100">
+          <p class="hjelp">Eier dere sammen, deles bunnfradraget etter eierandel.</p>
+        </div>
+        <div class="felt">
+          <label for="sone">Hvor bor du?</label>
+          <select id="sone" name="sone">
+            <option value="vanlig">Resten av landet (22 %)</option>
+            <option value="tiltakssonen">Finnmark eller Nord-Troms, tiltakssonen (18,5 %)</option>
+          </select>
+        </div>
+      </div>
+    </details>
+
+    <button type="submit" class="hoved">Sjekk skatten</button>
+  </form>
+
+  <section id="resultat" aria-live="polite" aria-labelledby="resultat-tittel" tabindex="-1" hidden>
+    <h2 id="resultat-tittel">Slik blir skatten</h2>
+    <p id="overskrift" class="overskrift"></p>
+    <ul id="feil" class="feil"></ul>
+    <div id="svar">
+      <dl class="tall">
+        <div><dt>Skattepliktig inntekt (anslag)</dt><dd id="skattepliktig"></dd></div>
+        <div><dt>Skatt (anslag)</dt><dd id="skatt"></dd></div>
+      </dl>
+      <h3>Hvorfor</h3>
+      <ul id="deler"></ul>
+      <h3>Husk</h3>
+      <ul id="varsler"></ul>
+      <div class="knapper">
+        <button type="button" id="kopier">Kopier tekst</button>
+        <button type="button" id="skriv">Skriv ut</button>
+      </div>
+    </div>
+  </section>
+  <p id="melding" class="melding" role="status" aria-live="polite"></p>
+
+  <section aria-labelledby="slik">
+    <h2 id="slik">Slik virker reglene</h2>
+    <ul>
+      <li><strong>Del av boligen du bor i, på langtid</strong> (leieforhold på 30 dager eller mer): skattefritt hvis du selv bruker minst halvparten av boligen, regnet etter utleieverdi.</li>
+      <li><strong>Mer enn halvparten eller hele boligen, på langtid:</strong> skattefritt hvis leien for den perioden ikke er over 20 000 kr i året. Er den over, er all langtidsleie for hele året skattepliktig, og du får fradrag for kostnader.</li>
+      <li><strong>Korttidsutleie av boligen du bor i</strong> (hvert leieforhold under 30 dager, for eksempel via Airbnb): de første 15 000 kr i året er skattefrie (10 000 kr i 2024). Av det som er over, regnes 85 % som inntekt. Du får ikke fradrag for kostnader. Bunnfradraget gjelder per bolig.</li>
+      <li><strong>Hytte du også bruker selv:</strong> samme regel som korttidsutleie, med ett bunnfradrag per hytte.</li>
+      <li><strong>Bolig eller hytte du ikke bruker selv:</strong> all leie er skattepliktig fra første krone, med fradrag for kostnader. Det samme gjelder en flermannsbolig: et hus med tre eller flere familieleiligheter, eller to familieleiligheter og en selvstendig hybelleilighet.</li>
+      <li>Skattepliktig inntekt skattlegges med 22 %, eller 18,5 % i Finnmark og Nord-Troms. Gir utleien underskudd, blir skatten lavere.</li>
+      <li>Utleieformidlere, som Airbnb, rapporterer leieinntekten til Skatteetaten. I 2024 rapporterte de om lag 13,3 milliarder kroner fra rundt 123 000 boliger og hytter. Beløpet kan stå ferdig i skattemeldingen, men du må selv sjekke at det er med og riktig.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kilder">
+    <h2 id="kilder">Forutsetninger og kilder</h2>
+    <ul>
+      <li>Verktøyet dekker inntektsårene 2024, 2025 og 2026. Fra 2025 er bunnfradraget 15 000 kr. Regjeringens skatteforslag for 2027 (Prop. 1 LS) omtaler 15 000 kr som gjeldende regel.</li>
+      <li>Skatten er et anslag: skattepliktig inntekt ganger 22 % (eller 18,5 %). Den tar ikke hensyn til resten av økonomien din.</li>
+      <li>Har du korttidsutleie i samme periode som langtidsutleie, teller begge med når man vurderer halvparten og 20 000-grensen. Det regner ikke verktøyet med; resultatet sier fra når det kan gjelde deg.</li>
+      <li>Eier dere boligen sammen, deler verktøyet inntekt, kostnader og bunnfradrag etter eierandelen. 20 000-grensen måles mot leien for hele boligen.</li>
+      <li>Regler for utleie som næringsvirksomhet, for bolig i utlandet og for overgang fra skattefri til skattepliktig utleie (begrenset fradrag for vedlikehold) er ikke med.</li>
+    </ul>
+    <p>Lovtekst og kilder, sjekket 16. desember 2026:</p>
+    <ul class="kildeliste">
+      <li><a href="https://lovdata.no/lov/1999-03-26-14/§7-2">Skatteloven § 7-2 Utleieinntekt mv. (Lovdata)</a></li>
+      <li><a href="https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/2025/b-17-bolig--utleie-fritaksbehandling/">Skatteetaten: Skatte-ABC 2025, B-17 Bolig – utleie (fritaksbehandling)</a></li>
+      <li><a href="https://www.skatteetaten.no/ordbok/boligveiledning/bolig---utleie---fritaksbehandling/">Skatteetaten: Fritaksbehandlet egen bolig (15 000 kr, 10 000 i 2024)</a></li>
+      <li><a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/bolig-og-eiendeler/bolig-eiendom-tomt/utleie/">Skatteetaten: Skatt når du leier ut bolig og eiendom (fradrag, næring)</a></li>
+      <li><a href="https://www.skatteetaten.no/en/rates/general-income/">Skatteetaten: Satser for skatt på alminnelig inntekt</a></li>
+      <li><a href="https://www.skatteetaten.no/en/press/nyhetsrommet/kraftig-vekst-i-innrapporterte-leieinntekter/">Skatteetaten: Kraftig vekst i innrapporterte leieinntekter (pressemelding 17. juli 2025)</a></li>
+      <li><a href="https://www.regjeringen.no/contentassets/36e022cd31e34350b61a5f2c7b33fa74/no/pdfs/prp202620270001ls0dddpdfs.pdf">Finansdepartementet: Prop. 1 LS (2026–2027) Skatter og avgifter 2027 (PDF)</a></li>
+    </ul>
+    <p class="ikke-rad"><strong>Ikke skatterådgivning.</strong> Verktøyet gir et anslag ut fra reglene og det du skriver inn, og kan ta feil i din sak. Sjekk med <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/bolig-og-eiendeler/bolig-eiendom-tomt/utleie/">Skatteetaten</a> før du leverer skattemeldingen.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Et gratis verktøy fra <a href="https://boligstats.no">BoligStats</a> · <a href="https://github.com/glumbis/BoligStats-Opensource/tree/main/tools/utleie-skatt-sjekk">Kildekode (MIT)</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hviletid-sjekk for turnus: 11 timer mellom vakter og 35 timer fri i uka</title>
+  <meta name="description" content="Gratis sjekk av turnus og vaktplan mot arbeidsmiljøloven § 10-8: finn vaktskifter med under 11 timers hvile, uker uten 35 timer fri og søndager på rad.">
+  <meta property="og:title" content="Sjekk turnusen din: hviletid etter arbeidsmiljøloven">
+  <meta property="og:description" content="Lim inn vaktene og se hvor du får under 11 timer fri mellom vaktene eller under 35 timer fri i en sjudagersperiode. Alt skjer i nettleseren.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sjekk turnusen din: hviletid etter arbeidsmiljøloven",
+    "description": "Sjekker en vaktplan mot arbeidsmiljøloven § 10-8: 11 timer fri i løpet av 24 timer, 35 timer fri i løpet av sju dager og søndagsarbeid.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Alle med nettleser",
+    "inLanguage": "nb",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+    "publisher": { "@type": "Organization", "name": "BoligStats", "url": "https://boligstats.no" },
+    "license": "https://opensource.org/licenses/MIT"
+  }
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Sjekk turnusen din: hviletid mellom vaktene</h1>
+  <p class="ingress">Lim inn vaktene dine, så viser verktøyet hvor du får mindre enn 11 timer fri mellom to vakter, hvilke uker som mangler 35 timer sammenhengende fri, og om du jobber flere søndager på rad. Alt skjer i nettleseren din. Ingenting sendes noe sted, og ingenting lagres.</p>
+  <p class="merk">Verktøyet sjekker mot lovens hovedregler. Har arbeidsplassen en skriftlig avtale med tillitsvalgte eller en tariffavtale, kan kortere hvile være lovlig. Da viser verktøyet det som «under hovedregelen», ikke som et brudd.</p>
+
+  <form id="skjema" novalidate>
+    <label for="vakter">Vaktene dine, én per linje</label>
+    <p class="hjelp" id="vakter-hjelp">Dato, start og slutt, for eksempel <code>06.01.2026 15:00-22:30</code> eller <code>2026-01-07 07:00 15:00</code>. Slutter vakten før den starter, regnes den til neste dag (nattevakt). Skriv hver sammenhengende arbeidsperiode som én vakt.</p>
+    <textarea id="vakter" name="vakter" rows="10" spellcheck="false" autocomplete="off" aria-describedby="vakter-hjelp"></textarea>
+
+    <label for="fil">Eller hent vaktene fra en fil (.ics eller .csv)</label>
+    <input type="file" id="fil" accept=".ics,.csv,.txt,text/calendar,text/csv,text/plain">
+
+    <label for="ukestart">Sjudagersperioden starter</label>
+    <select id="ukestart">
+      <option value="1" selected>mandag kl. 00</option>
+      <option value="2">tirsdag kl. 00</option>
+      <option value="3">onsdag kl. 00</option>
+      <option value="4">torsdag kl. 00</option>
+      <option value="5">fredag kl. 00</option>
+      <option value="6">lørdag kl. 00</option>
+      <option value="0">søndag kl. 00</option>
+    </select>
+
+    <div class="knapper">
+      <button type="submit">Sjekk turnusen</button>
+      <button type="button" id="eksempel" class="sekundaer">Prøv med et eksempel</button>
+    </div>
+  </form>
+
+  <section id="resultat" aria-live="polite" aria-atomic="false"></section>
+
+  <section id="sammendrag-del" hidden>
+    <h2>Sammendrag til tillitsvalgt eller verneombud</h2>
+    <p>Teksten under kan du kopiere inn i en e-post eller skrive ut.</p>
+    <label for="sammendrag">Sammendrag</label>
+    <textarea id="sammendrag" rows="12" readonly></textarea>
+    <pre id="sammendrag-utskrift" aria-hidden="true"></pre>
+    <div class="knapper">
+      <button type="button" id="kopier">Kopier tekst</button>
+      <button type="button" id="skriv-ut" class="sekundaer">Skriv ut</button>
+    </div>
+    <p id="kopier-status" class="status" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Slik leser du resultatet</h2>
+    <ul>
+      <li><strong>Under hovedregelen:</strong> mindre enn 11 timer fri mellom vaktene, eller mindre enn 35 timer sammenhengende fri i en sjudagersperiode. Det kan være lovlig hvis arbeidsgiver og tillitsvalgte har en skriftlig avtale (arbeidsmiljøloven § 10-8 tredje ledd) eller en tariffavtale åpner for det (§ 10-12 fjerde ledd). I helse- og omsorgsarbeid der arbeidet delvis er passivt, kan også Arbeidstilsynet gi samtykke (§ 10-12 sjuende ledd). Da skal du også få kompenserende hvile.</li>
+      <li><strong>Under grensen for avtale:</strong> mindre enn 8 timer fri, eller mindre enn 28 timer fri i en sjudagersperiode. Det er kortere enn en avtale etter § 10-8 tredje ledd kan gi. 8-timersgrensen har unntak for overtid og utkalling som trengs for å unngå alvorlige driftsforstyrrelser, og en tariffavtale etter § 10-12 fjerde ledd eller samtykke fra Arbeidstilsynet etter § 10-12 sjuende ledd kan gå lenger. Arbeidstilsynet kaller 28 timer i uka «en absolutt grense».</li>
+      <li><strong>Kompenserende hvile:</strong> Arbeidstilsynet skriver at kortere døgnhvile skal tas igjen time for time, så snart som mulig og senest etter neste arbeidsperiode. Etter 8 timers hvile skal neste friperiode altså være minst 14 timer (11 + 3).</li>
+      <li><strong>Lange vakter:</strong> en vakt på over 13 timer gir mindre enn 11 timer fri i de 24 timene fra vakten starter.</li>
+      <li><strong>Søndager:</strong> hovedregelen er fri annenhver søndag. Med skriftlig avtale kan du jobbe inntil tre søndager på rad, men i snitt skal du ha fri annenhver søndag over 26 uker.</li>
+    </ul>
+    <p>Er noe under hovedregelen, kan du spørre arbeidsgiver eller tillitsvalgt om det finnes en avtale, og om du får kompenserende hvile. Verneombudet og <a href="https://www.arbeidstilsynet.no/kontakt-oss/">Arbeidstilsynet</a> kan også svare.</p>
+  </section>
+
+  <section>
+    <h2>Forutsetninger og kilder</h2>
+    <ul>
+      <li>Regler fra <a href="https://lovdata.no/lov/2005-06-17-62/§10-8">arbeidsmiljøloven § 10-8</a> (daglig og ukentlig arbeidsfri), <a href="https://lovdata.no/lov/2005-06-17-62/§10-10">§ 10-10</a> (søndagsarbeid er arbeid fra kl. 18 lørdag til kl. 22 søndag) og <a href="https://lovdata.no/lov/2005-06-17-62/§10-12">§ 10-12</a> (unntak i tariffavtale). Sjekket 2026-12-16.</li>
+      <li>Kompenserende hvile, 28 timer som absolutt grense og eksempelet 16 + 8 + 13 timer: <a href="https://www.arbeidstilsynet.no/arbeidstid-og-organisering/arbeidstid/">Arbeidstilsynet om arbeidstid</a>. Søndager på rad: <a href="https://www.arbeidstilsynet.no/arbeidstid-og-organisering/arbeidstid/sondagsarbeid/">Arbeidstilsynet om søndagsarbeid</a>. Sjekket 2026-12-16.</li>
+      <li>Alle tider er norsk tid. Natten sommertiden starter er en time kortere, og natten den slutter er en time lengre (<a href="https://lovdata.no/forskrift/2007-12-14-1420">forskrift om sommertid</a>). Hvile regnes i virkelige timer.</li>
+      <li>Hver pause mellom to vakter regnes som en friperiode. Er du i jobb med en kort pause, skriv det som én vakt. Vakter som henger sammen (en slutter når neste starter) regnes som én arbeidsperiode.</li>
+      <li>Sjudagersperiodene starter på dagen du velger. Loven sier «sju dager», men ikke hvilken dag perioden starter. Tiden før første og etter siste vakt regnes som fri; uker der det avgjør svaret, er merket.</li>
+      <li>I en .ics-fil leses tider uten «Z» som norsk tid. Heldagshendelser hoppes over.</li>
+      <li>Ikke med: helligdager (bare søndager), beredskapsvakt, overtid og grensene for hvor mye du kan jobbe. Regler i din tariffavtale kjenner verktøyet ikke.</li>
+      <li>Bakgrunn: En studie ved Haukeland universitetssjukehus fant at en turnus med færre korte hviletider ga færre sykefraværsdager enn en vanlig turnus (<a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2838879">JAMA Network Open, 2025</a>). Universitetet i Bergen skriver at opp mot 83 % av sykepleierne har rapportert slike vakter (<a href="https://www.uib.no/forskning/aktuelt/ett-enkelt-grep-kan-kutte-sykefravaer-og-spare-millioner">UiB, 2025</a>).</li>
+    </ul>
+    <p class="merk">Dette er ikke juridisk rådgivning. Verktøyet sammenligner vaktene med lovteksten. Om noe er lovlig hos deg, avhenger av avtalene på arbeidsplassen. Les <a href="https://lovdata.no/lov/2005-06-17-62/KAPITTEL_11">arbeidsmiljøloven kapittel 10</a> eller spør tillitsvalgt.</p>
+  </section>
+</main>
+<footer>
+  <p>Et gratis verktøy fra <a href="https://boligstats.no">BoligStats</a> · <a href="https://github.com/glumbis/BoligStats-Opensource/tree/main/tools/hviletid-turnus-sjekk">Kildekode (MIT)</a></p>
+</footer>
+</body>
+</html>

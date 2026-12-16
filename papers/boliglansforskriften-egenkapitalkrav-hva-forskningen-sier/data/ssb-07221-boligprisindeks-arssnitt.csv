@@ -1,0 +1,18 @@
+# Kilde: SSB, tabell 07221 Prisindeks for brukte boliger (2015=100), alle boligtyper, hentet 2026-12-16 fra https://data.ssb.no/api/v0/no/table/07221 . Årssnitt = gjennomsnitt av fire kvartaler, beregnet av BoligStats. Lisens: SSB-data er lisensiert under CC BY 4.0 (https://www.ssb.no/diverse/lisens), kreditering «Kilde: SSB».
+aar,hele_landet,oslo_med_baerum
+2010,76.5,72.0
+2011,82.6,79.1
+2012,88.2,85.5
+2013,91.8,88.2
+2014,94.2,90.7
+2015,100.0,100.0
+2016,107.0,115.5
+2017,112.3,124.4
+2018,114.0,125.5
+2019,116.8,130.4
+2020,121.8,137.3
+2021,134.5,152.1
+2022,141.6,158.9
+2023,140.8,157.4
+2024,144.6,162.9
+2025,152.5,171.2

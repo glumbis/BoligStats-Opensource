@@ -1,0 +1,39 @@
+{
+  "name": "kommunekoder",
+  "version": "0.1.0",
+  "description": "Gjør gamle kommune- og fylkesnummer om til en valgt års inndeling, med SSBs åpne endringstabeller. Flagger delinger i stedet for å gjette.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "kommunekoder": "dist/src/cli.js"
+  },
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "files": [
+    "dist/src",
+    "data"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "test": "tsc && node --test dist/test/",
+    "hent-data": "tsc && node dist/src/cli.js hent"
+  },
+  "keywords": [
+    "kommunenummer",
+    "fylkesnummer",
+    "kommunereform",
+    "ssb",
+    "klass",
+    "csv",
+    "norge"
+  ],
+  "homepage": "https://boligstats.no",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

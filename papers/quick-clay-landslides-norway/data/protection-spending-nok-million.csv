@@ -1,0 +1,8 @@
+# Sources: recommendation and 2022 level from NOU 2022: 3, chapter 1.2, https://www.regjeringen.no/no/dokumenter/nou-2022-3/id2905694/?ch=2 ("1,5 mrd. kroner årlig, fra dagens bevilgning på i underkant av 300 mill. kroner årlig"); 2024 from NVE Rapport 7/2025, https://publikasjoner.nve.no/rapport/2025/rapport2025_07.pdf ; 2025 from NVE Rapport 7/2026, https://publikasjoner.nve.no/rapport/2026/rapport2026_07.pdf (all accessed 2026-12-16).
+# Caution: the bases differ. The NOU figures are state allocations for protecting existing buildings against all natural hazards. The NVE figures are money spent on protection against floods and landslides plus environmental measures in watercourses, including the local share, with crisis measures shown separately. Nominal NOK, not adjusted for prices. "2022 level" is given by the NOU as "just under 300".
+# Licence: NOU 2022: 3 is free of copyright under the Norwegian Copyright Act (åndsverkloven) § 14, https://lovdata.no/lov/2018-06-15-40/§14 . The NVE reports state no licence; the figures here are single facts quoted with credit to NVE (NVE's open data is published under NLOD, https://www.nve.no/om-nve/apne-data-og-api-fra-nve/).
+item,ordinary_measures_nok_million,crisis_measures_nok_million
+NOU 2022:3 recommended level per year,1500,
+Level when the NOU was written (2022),300,
+NVE spending 2024,325,177
+NVE spending 2025,222,135

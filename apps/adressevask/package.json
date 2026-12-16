@@ -1,0 +1,36 @@
+{
+  "name": "adressevask",
+  "version": "0.1.0",
+  "description": "Rens og stedfest norske adresser mot Kartverkets åpne adresseregister, på din egen maskin.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "adressevask": "dist/src/cli.js"
+  },
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "files": [
+    "dist/src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "test": "tsc && node --test \"dist/test/*.test.js\""
+  },
+  "keywords": [
+    "adresse",
+    "geokoding",
+    "kartverket",
+    "matrikkelen",
+    "csv",
+    "norge"
+  ],
+  "homepage": "https://boligstats.no",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

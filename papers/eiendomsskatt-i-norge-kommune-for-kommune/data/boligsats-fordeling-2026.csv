@@ -1,0 +1,9 @@
+# Kilde: SSB tabell 14674 (https://www.ssb.no/statbank/table/14674), 2026. Kommuner med eiendomsskatt på bolig (249). Sats = differensiert sats for bolig og fritidsbolig, ellers generell sats. Gruppert av oss. Hentet 2026-12-16. Lisens: CC BY 4.0 (SSB, https://www.ssb.no/diverse/lisens). Oppgi «Kilde: SSB».
+satsintervall_promille,antall_kommuner
+1.0–1.49,9
+1.5–1.99,13
+2.0–2.49,33
+2.5–2.99,15
+3.0–3.49,39
+3.5–3.99,18
+4.0,122

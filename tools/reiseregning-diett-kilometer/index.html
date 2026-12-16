@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reiseregning med diett og kilometergodtgjørelse 2026: gratis kalkulator</title>
+  <meta name="description" content="Regn ut diett, nattillegg og kilometergodtgjørelse etter statens satser eller Skatteetatens skattefrie satser, se skattepliktig del, og skriv ut reiseregningen.">
+  <meta property="og:title" content="Reiseregning med diett og kilometergodtgjørelse">
+  <meta property="og:description" content="Gratis kalkulator for reiser i Norge: diett, nattillegg, km-godtgjørelse og skattepliktig del. Ferdig reiseregning som PDF, tekst eller CSV. Ingenting forlater nettleseren.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Reiseregning med diett og kilometergodtgjørelse",
+    "description": "Regner ut diett, nattillegg og kilometergodtgjørelse for reiser i Norge etter statens satser eller Skatteetatens skattefrie satser, viser skattepliktig del og lager en ferdig reiseregning.",
+    "inLanguage": "nb",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Alle med nettleser",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+    "license": "https://opensource.org/licenses/MIT",
+    "publisher": { "@type": "Organization", "name": "BoligStats", "url": "https://boligstats.no" }
+  }
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Reiseregning med diett og kilometergodtgjørelse</h1>
+  <p class="ingress">Fyll inn reisen, kjøringen og utleggene dine. Verktøyet regner ut diett, nattillegg og kilometergodtgjørelse, viser hvor mye som er skattefritt og skattepliktig, og lager en reiseregning du kan skrive ut, lagre som PDF eller laste ned som CSV. Alt skjer i nettleseren din: ingenting du skriver, sendes noe sted eller lagres.</p>
+  <p class="merk">Gjelder reiser i Norge, ikke utenlandsreiser. Det er et hjelpemiddel: arbeidsgiveren eller laget ditt bestemmer hvilke satser de betaler.</p>
+
+  <form id="skjema" novalidate>
+    <fieldset>
+      <legend>Hvilke satser skal brukes?</legend>
+      <div class="valg"><input type="radio" name="ordning" id="o-stat" value="stat" checked><label for="o-stat">Statens satser (særavtalen om reise i Norge). Mange arbeidsgivere bruker disse.</label></div>
+      <div class="valg"><input type="radio" name="ordning" id="o-skatt" value="skatt"><label for="o-skatt">Skatteetatens skattefrie satser. Da blir ingenting skattepliktig. Vanlig i lag, foreninger og små firmaer.</label></div>
+      <div class="felt smal">
+        <label for="ar">Satser for år</label>
+        <select id="ar" name="ar"></select>
+        <p class="hjelp">Skatteetaten bruker satsen for året pengene blir utbetalt. Vi fant ikke statens satser for 2027 da dette ble sjekket 16. desember 2026.</p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Om deg og reisen</legend>
+      <p class="hjelp">Dette er det Skatteetaten krever at en reiseregning viser. Det brukes bare i teksten du skriver ut.</p>
+      <div class="rad">
+        <div class="felt"><label for="navn">Navn</label><input type="text" id="navn" autocomplete="name"></div>
+        <div class="felt"><label for="adresse">Adresse</label><input type="text" id="adresse" autocomplete="street-address"></div>
+      </div>
+      <div class="felt"><label for="mottaker">Til (arbeidsgiver, lag eller forening) <span class="valgfritt">valgfritt</span></label><input type="text" id="mottaker" autocomplete="organization"></div>
+      <div class="felt"><label for="formal">Formålet med reisen</label><input type="text" id="formal"></div>
+      <div class="felt"><label for="arrangement">Arrangement du deltok på <span class="valgfritt">møte, kurs, kamp, befaring</span></label><input type="text" id="arrangement"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Diett (kostgodtgjørelse)</legend>
+      <div class="valg"><input type="checkbox" id="medDiett" checked><label for="medDiett">Jeg krever diett for denne reisen</label></div>
+      <div id="diettFelt">
+        <div class="rad">
+          <div class="felt"><label for="avreise">Avreise (dato og klokkeslett)</label><input type="datetime-local" id="avreise"></div>
+          <div class="felt"><label for="hjemkomst">Hjemkomst (dato og klokkeslett)</label><input type="datetime-local" id="hjemkomst"></div>
+        </div>
+        <div class="felt smal">
+          <label for="km">Lengste avstand fra der reisen startet, km én vei</label>
+          <input type="number" id="km" min="0" step="0.1" inputmode="decimal">
+          <p class="hjelp">Statens satser krever over 15 km. Skattefri diett på dagsreiser krever minst 15 km.</p>
+        </div>
+        <div class="valg"><input type="checkbox" id="overnatting"><label for="overnatting">Reisen hadde overnatting</label></div>
+        <div id="losjiFelt" hidden>
+          <div class="felt">
+            <label for="losji">Hvor overnattet du?</label>
+            <select id="losji">
+              <option value="hotell">Hotell</option>
+              <option value="pensjonat">Pensjonat, brakke eller hybel uten kokemulighet</option>
+              <option value="privat">Hybel med kokemulighet eller privat</option>
+            </select>
+          </div>
+          <div class="felt"><label for="sted">Navn og adresse på overnattingsstedet <span class="valgfritt">kreves ikke ved privat overnatting</span></label><input type="text" id="sted"></div>
+        </div>
+        <div id="dogn" aria-describedby="dognHjelp"></div>
+        <p class="hjelp" id="dognHjelp">Kryss av for måltider andre betalte (også frokost på hotellet og mat i billetten). Nattillegg betales når du ikke har hotellregning og arbeidsgiveren ikke ordnet overnatting.</p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Kjøring med egen bil eller annet eget kjøretøy</legend>
+      <div id="kjoring"></div>
+      <button type="button" id="leggTilKjoring">Legg til kjøring</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Utlegg med kvittering</legend>
+      <p class="hjelp">Billetter, bom, parkering, hotell og annet du har betalt selv. Legg ved kvitteringene.</p>
+      <div id="utlegg"></div>
+      <button type="button" id="leggTilUtlegg">Legg til utlegg</button>
+    </fieldset>
+
+    <button type="submit" class="hoved">Regn ut</button>
+    <p id="feil" class="feil" role="alert"></p>
+  </form>
+
+  <p id="status" class="skjult" aria-live="polite"></p>
+
+  <section id="resultat" tabindex="-1" hidden>
+    <h2>Reiseregningen</h2>
+    <p class="sum">Til utbetaling: <strong id="totalt"></strong></p>
+    <dl class="tall">
+      <div><dt>Diett og nattillegg</dt><dd id="sumDiett"></dd></div>
+      <div><dt>Kilometergodtgjørelse</dt><dd id="sumKm"></dd></div>
+      <div><dt>Utlegg</dt><dd id="sumUtlegg"></dd></div>
+      <div><dt>Skattefritt</dt><dd id="sumFri"></dd></div>
+      <div><dt>Skattepliktig</dt><dd id="sumPliktig"></dd></div>
+    </dl>
+    <div id="forklaring"></div>
+    <div class="tabell"><table id="tabell"><caption class="skjult">Linjene i reiseregningen</caption><thead><tr><th scope="col">Hva</th><th scope="col">Beløp</th><th scope="col">Skattepliktig</th></tr></thead><tbody></tbody></table></div>
+    <label for="tekst">Reiseregningen som tekst (du kan endre den før du kopierer)</label>
+    <textarea id="tekst" rows="14"></textarea>
+    <div class="knapper">
+      <button type="button" id="kopier">Kopier tekst</button>
+      <button type="button" id="skrivUt">Skriv ut eller lagre som PDF</button>
+      <button type="button" id="csv">Last ned CSV</button>
+    </div>
+    <p id="melding" class="melding" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Slik regner verktøyet</h2>
+    <ul>
+      <li><strong>Døgn:</strong> Reisen deles i døgn på 24 timer fra avreise. Det som er igjen etter siste hele døgn, regnes for seg.</li>
+      <li><strong>Statens satser 2026:</strong> 397 kr for reiser fra 6 til og med 12 timer, 736 kr over 12 timer uten overnatting og 1 012 kr per døgn med overnatting. Resten etter siste hele døgn får 397 eller 736 kr etter hvor lang den er. Nattillegg er 452 kr per døgn. Bil gir 5,30 kr per km.</li>
+      <li><strong>Skatteetatens skattefrie satser:</strong> 200 kr for dagsreiser fra 6 til og med 12 timer og 400 kr over 12 timer. Med overnatting avhenger satsen av hvor du bodde: hotell 693 kr (712 kr i 2027), pensjonat, brakke eller hybel uten kokemulighet 400 kr, og hybel med kokemulighet eller privat 107 kr (110 kr i 2027). Et påbegynt døgn på 6 timer eller mer teller som et helt døgn. Bil gir 3,50 kr per km.</li>
+      <li><strong>Måltider:</strong> Satsen for døgnet trekkes med 20 % for frokost, 30 % for lunsj og 50 % for middag som andre betalte. Med statens satser trekkes ikke frokost når du får nattillegg.</li>
+      <li><strong>Skattepliktig del:</strong> Det som betales over Skatteetatens skattefrie sats for samme døgn eller kilometer, er skattepliktig. Med statens satser gir bil 1,80 kr per km som er skattepliktig (5,30 minus 3,50), og diett over den skattefrie satsen blir skattepliktig. Utlegg med kvittering regnes ikke med her.</li>
+      <li><strong>Tillegg for bil:</strong> 1 kr per km per passasjer på samme oppdrag, 1 kr per km på skogs- og anleggsvei og 1 kr per km med tilhenger. De er like i begge ordningene.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Forutsetninger og kilder</h2>
+    <p>Satsene og reglene ble sjekket 16. desember 2026. De står i én tabell øverst i <a href="https://github.com/glumbis/BoligStats-Opensource/blob/main/tools/reiseregning-diett-kilometer/logic.js">logic.js</a>.</p>
+    <ul class="kildeliste">
+      <li><a href="https://www.regjeringen.no/contentassets/2baeb58f246849a1ba137bbeb7f20732/no/pdfs/saeravtale-reise-i-norge.pdf">Særavtale om dekning av utgifter til reise og kost innenlands</a> (staten, gjelder 2026–2027): kilometersatser (§§ 6–7), kost (§ 9), nattillegg (§ 10), døgn (§ 2).</li>
+      <li><a href="https://www.skatteetaten.no/bedrift-og-organisasjon/arbeidsgiver/a-meldingen/siste-fra-a-ordningen/forskuddssatser-2026/">Skatteetaten: forskuddssatser for 2026</a>, de skattefrie satsene for kost, nattillegg og kilometer.</li>
+      <li><a href="https://lovdata.no/dokument/LTI/forskrift/2026-11-18-2405">Satsforskriften 2027</a> (Lovdata), §§ 2–4: skattefrie satser for 2027, 15 km-grensen for dagsreiser og måltidstrekk rundet til hele kroner.</li>
+      <li><a href="https://lovdata.no/forskrift/2007-12-21-1766/§5-6-12">Skattebetalingsforskriften § 5-6-12</a>: hva en reiseregning må inneholde for at godtgjørelsen skal være trekkfri.</li>
+      <li><a href="https://www.skatteetaten.no/bedrift-og-organisasjon/arbeidsgiver/a-meldingen/veiledning/lonn-og-ytelser/oversikt-over-lonn-og-andre-ytelser/trekkfri-godtgjorelse-til-kost-pa-reise-med-overnatting">Skatteetaten om kost på reise med overnatting</a>: hvordan døgn telles, og at det som betales over satsen, er trekkpliktig.</li>
+      <li><a href="https://www.skatteetaten.no/bedrift-og-organisasjon/arbeidsgiver/a-meldingen/veiledning/lonn-og-ytelser/oversikt-over-lonn-og-andre-ytelser/trekkpliktig-bilgodtgjorelse">Skatteetaten om trekkpliktig bilgodtgjørelse</a>: beløpet deles i en trekkfri og en trekkpliktig del.</li>
+      <li><a href="https://www.skatteetaten.no/bedrift-og-organisasjon/arbeidsgiver/a-meldingen/veiledning/lonn-og-ytelser/oversikt-over-lonn-og-andre-ytelser/trekkfri-ulegitimert-nattillegg-pa-innenlandsreiser">Skatteetaten om ulegitimert nattillegg</a>: 452 kr per døgn er trekkfritt.</li>
+    </ul>
+    <p><strong>Ikke med:</strong> utenlandsreiser, reiser over 28 døgn, pendlere, langtransportsjåfører, kostgodtgjørelse etter regning, tillegget på 0,10 kr per km for bom i drivstoffprisen, og tillegg for passasjer eller tilhenger på andre kjøretøy enn bil. Sommertid er ikke regnet med i timene.</p>
+    <p class="ikke-rad">Dette er ikke skatte- eller regnskapsrådgivning. Sjekk satsene hos <a href="https://www.skatteetaten.no/satser/">Skatteetaten</a> og i avtalen eller reglementet arbeidsgiveren eller laget ditt følger.</p>
+  </section>
+</main>
+
+<pre class="utskrift" id="utskrift"></pre>
+
+<footer>
+  <p>Et gratis verktøy fra <a href="https://boligstats.no">BoligStats</a> · <a href="https://github.com/glumbis/BoligStats-Opensource/tree/main/tools/reiseregning-diett-kilometer">Kildekode (MIT)</a></p>
+</footer>
+</body>
+</html>

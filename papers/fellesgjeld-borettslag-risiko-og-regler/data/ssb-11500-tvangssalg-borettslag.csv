@@ -1,0 +1,14 @@
+# Kilde: SSB tabell 11500, Omsetning av boliger i borettslag etter omsetningsmaate, bruksformaal Bolig, hele landet. Hentet 2026-12-16 fra https://www.ssb.no/statbank/table/11500
+# Lisens: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), Statistisk sentralbyraa (SSB). Beregninger: BoligStats.
+# 2026 gjelder bare 1.-3. kvartal (foreloepige tall).
+ar,hjemmelsoverforinger_i_alt,fritt_salg,tvangssalg_ekspropriasjon
+2017,39314,31413,180
+2018,40708,32727,184
+2019,41983,33989,224
+2020,42855,34679,184
+2021,42287,34491,231
+2022,39312,31279,184
+2023,39306,31232,127
+2024,42029,33903,120
+2025,43705,35647,156
+2026,32378,26279,113

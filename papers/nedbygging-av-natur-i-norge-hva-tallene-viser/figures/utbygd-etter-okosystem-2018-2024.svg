@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 364" width="760" height="364" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="t">Hva ble bygd ut, 2018–2024?</title><desc id="d">Areal som gikk over til bebygd og opparbeidet areal, km², hele landet. Foreløpige tall.. Skog: 155,27 km²; Jordbruksmark: 42,31 km²; Hei og buskmark: 20,11 km²; Lite vegetert mark og isbreer: 10,86 km²; Våtmark: 5,50 km²; Kyststrender, svaberg og dyner: 3,50 km². Kilde: SSB, Statistikkbanken tabell 15038 (naturregnskap), publisert 25.11.2026.</desc>
+<rect width="760" height="364" fill="#ffffff"/>
+<text x="20" y="32" font-size="18" font-weight="600" fill="#191919">Hva ble bygd ut, 2018–2024?</text>
+<text x="20" y="54" font-size="13" fill="#666666">Areal som gikk over til bebygd og opparbeidet areal, km², hele landet. Foreløpige tall.</text>
+<line x1="250" y1="72" x2="250" y2="290" stroke="#666666" stroke-width="1"/>
+<text x="240" y="96.0" font-size="13" fill="#191919" text-anchor="end">Skog</text>
+<path d="M250,78 h416.0 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-416.0 z" fill="#257de0"/>
+<text x="678.0" y="96.0" font-size="13" fill="#191919">155,27</text>
+<text x="240" y="132.0" font-size="13" fill="#191919" text-anchor="end">Jordbruksmark</text>
+<path d="M250,114 h110.4470921620403 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-110.4470921620403 z" fill="#257de0"/>
+<text x="372.4470921620403" y="132.0" font-size="13" fill="#191919">42,31</text>
+<text x="240" y="168.0" font-size="13" fill="#191919" text-anchor="end">Hei og buskmark</text>
+<path d="M250,150 h50.39685708765376 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-50.39685708765376 z" fill="#257de0"/>
+<text x="312.39685708765376" y="168.0" font-size="13" fill="#191919">20,11</text>
+<text x="240" y="204.0" font-size="13" fill="#191919" text-anchor="end">Lite vegetert mark og isbreer</text>
+<path d="M250,186 h25.375925806659364 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-25.375925806659364 z" fill="#257de0"/>
+<text x="287.3759258066594" y="204.0" font-size="13" fill="#191919">10,86</text>
+<text x="240" y="240.0" font-size="13" fill="#191919" text-anchor="end">Våtmark</text>
+<path d="M250,222 h10.877310491402072 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-10.877310491402072 z" fill="#257de0"/>
+<text x="272.87731049140206" y="240.0" font-size="13" fill="#191919">5,50</text>
+<text x="240" y="276.0" font-size="13" fill="#191919" text-anchor="end">Kyststrender, svaberg og dyner</text>
+<path d="M250,258 h5.4673794036195 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-5.4673794036195 z" fill="#257de0"/>
+<text x="267.4673794036195" y="276.0" font-size="13" fill="#191919">3,50</text>
+<text x="20" y="344" font-size="12" fill="#666666">Kilde: SSB, Statistikkbanken tabell 15038 (naturregnskap), publisert 25.11.2026.</text></svg>

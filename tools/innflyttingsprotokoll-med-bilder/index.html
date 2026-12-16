@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innflyttingsprotokoll og utflyttingsprotokoll med bilder – gratis på mobilen</title>
+<meta name="description" content="Gratis inn- og utflyttingsprotokoll for leiebolig: sjekkliste rom for rom, bilder med fingeravtrykk, utskrift til signering og sammenligning ved utflytting. Alt blir på mobilen.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inn- og utflyttingsprotokoll med bilder, rett fra mobilen">
+<meta property="og:description" content="Gå gjennom leieboligen rom for rom, ta bilder og skriv ut en protokoll begge parter signerer. Ved utflytting ser du hva som er endret. Ingenting lastes opp.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Inn- og utflyttingsprotokoll med bilder",
+  "description": "Gratis inn- og utflyttingsprotokoll for leiebolig med sjekkliste, bilder med SHA-256-fingeravtrykk, utskrift til signering og sammenligning ved utflytting. Alt skjer i nettleseren.",
+  "inLanguage": "nb",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Alle med en moderne nettleser",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+  "license": "https://opensource.org/licenses/MIT",
+  "publisher": { "@type": "Organization", "name": "BoligStats", "url": "https://boligstats.no" }
+}
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Inn- og utflyttingsprotokoll med bilder</h1>
+    <p>Gå gjennom leieboligen rom for rom på mobilen: kryss av, skriv notater og ta bilder. Du får en protokoll begge
+      parter kan skrive under på, og ved utflytting ser du hva som er endret siden innflyttingen.</p>
+    <p><strong>Ingenting sendes fra nettleseren din.</strong> Utkastet lagres bare i denne nettleseren på denne enheten,
+      så du ikke mister arbeidet om siden lastes på nytt. Nettleseren kan slette slike data, så last ned protokollfila når
+      du er ferdig.</p>
+  </header>
+
+  <section id="start" aria-labelledby="start-tittel">
+    <h2 id="start-tittel">Start</h2>
+    <div class="knapper">
+      <button type="button" id="ny-inn">Ny innflyttingsprotokoll</button>
+      <button type="button" id="ny-ut" class="sekundar">Ny utflyttingsprotokoll</button>
+      <button type="button" id="apne" class="sekundar">Åpne protokollfil (.json)</button>
+      <input type="file" id="apne-fil" accept=".json,application/json" hidden>
+    </div>
+    <p class="hint">Har du en protokollfil fra innflyttingen? Åpne den og velg «Start utflytting fra denne». Da får du
+      de samme rommene, og ser bildene og svarene fra innflyttingen ved siden av.</p>
+  </section>
+
+  <form id="protokoll" hidden novalidate>
+    <h2 id="protokoll-tittel">Innflyttingsprotokoll</h2>
+    <fieldset class="felt">
+      <legend>Boligen og partene</legend>
+      <label>Adresse <input name="adresse" maxlength="2000" autocomplete="off"></label>
+      <label>Dato for gjennomgangen <input name="dato" type="date"></label>
+      <label>Utleier <input name="utleier" maxlength="2000" autocomplete="off"></label>
+      <label>Leietaker <input name="leietaker" maxlength="2000" autocomplete="off"></label>
+      <label>Strømmåler (målerstand) <input name="strom" maxlength="2000" inputmode="decimal" autocomplete="off"></label>
+      <label>Vannmåler (målerstand, hvis det finnes) <input name="vann" maxlength="2000" inputmode="decimal" autocomplete="off"></label>
+      <label>Nøkler og brikker (antall og type) <input name="nokler" maxlength="2000" autocomplete="off"></label>
+      <label>Annet <textarea name="notat" rows="2" maxlength="2000"></textarea></label>
+    </fieldset>
+
+    <div id="rom"></div>
+
+    <fieldset class="felt">
+      <legend>Legg til rom</legend>
+      <label>Navn på rommet <input id="nytt-rom" maxlength="200" autocomplete="off" placeholder="For eksempel Bod eller Balkong"></label>
+      <button type="button" id="legg-til-rom" class="sekundar">Legg til rom</button>
+    </fieldset>
+    <input type="file" id="ta-bilde" accept="image/*" capture="environment" hidden>
+    <input type="file" id="velg-bilder" accept="image/*" multiple hidden>
+  </form>
+
+  <section id="resultat" aria-labelledby="resultat-tittel" hidden>
+    <h2 id="resultat-tittel">Protokollen</h2>
+    <p id="telling" aria-live="polite"></p>
+    <div id="detaljer"></div>
+    <div class="knapper">
+      <button type="button" id="skriv-ut">Skriv ut eller lagre som PDF</button>
+      <button type="button" id="last-ned" class="sekundar">Last ned protokollfil (.json)</button>
+      <button type="button" id="kopier" class="sekundar">Kopier tekst</button>
+      <button type="button" id="start-ut" class="sekundar" hidden>Start utflytting fra denne</button>
+      <button type="button" id="slett" class="fare">Slett utkastet</button>
+    </div>
+
+    <div id="frist-inn" class="frist" hidden>
+      <h3>Fant du feil eller mangler ved innflytting?</h3>
+      <p>Meld fra skriftlig til utleieren, gjerne med bildene. Husleieloven § 2-8 sier «innen rimelig tid». Husbanken
+        skriver at det vanligvis er innen 14 dager fra du oppdaget, eller burde ha oppdaget, mangelen.
+        <span id="frist-inn-dato"></span></p>
+    </div>
+
+    <div id="frist-ut" class="frist" hidden>
+      <h3>Depositumet etter utflytting</h3>
+      <p>Ber leietakeren banken betale ut depositumet, varsler banken utleieren. Utleieren har da fem uker fra varselet
+        ble sendt til å fremme krav om skyldig leie eller vise at søksmål er reist, for eksempel en klage til
+        Husleietvistutvalget. Krever utleieren skyldig leie utbetalt, varsler banken leietakeren, som har samme frist på
+        fem uker til å vise at søksmål er reist (husleieloven § 3-5).</p>
+      <label>Dato banken sendte varselet <input type="date" id="varsel-dato"></label>
+      <p id="frist-ut-svar" aria-live="polite"></p>
+      <button type="button" id="ics" class="sekundar" hidden>Legg fristen i kalenderen (.ics)</button>
+    </div>
+  </section>
+
+  <p id="status" role="status" class="status"></p>
+
+  <section aria-labelledby="forklaring-tittel">
+    <h2 id="forklaring-tittel">Slik leser du protokollen</h2>
+    <ul>
+      <li><strong>Tilstand:</strong> «OK» betyr at du ikke ser noe å merke. «Merknad» er noe å notere, som slitasje eller
+        små merker. «Skade eller mangel» er noe som er ødelagt eller ikke virker. «Ikke sjekket» betyr at punktet ikke er
+        gått gjennom.</li>
+      <li><strong>Tidspunkt for bilder:</strong> «Lagt inn» er når bildet ble lagt i protokollen, etter klokka på enheten.
+        «Filtid» er tiden telefonen satte på bildefila. Begge er bare så riktige som klokka på enheten.</li>
+      <li><strong>Fingeravtrykk (SHA-256):</strong> en kode på 64 tegn regnet ut fra bildet. Endres bildet med så mye
+        som ett punkt, blir koden en helt annen. Koden viser at bildet i protokollfila er det samme som da det ble lagt
+        inn. Den viser ikke når eller hvor bildet ble tatt.</li>
+      <li><strong>Protokollens fingeravtrykk:</strong> regnet ut fra all tekst, alle valg og alle bildenes fingeravtrykk.
+        Det står på utskriften dere skriver under på. Åpner dere protokollfila senere og får samme kode, er ingenting
+        endret. Endrer du noe etter utskriften, får protokollen en ny kode, og dere bør skrive under på nytt.</li>
+      <li><strong>Ved utflytting:</strong> hvert punkt sammenlignes med innflyttingen. «Dårligere enn ved innflytting»
+        betyr ikke at leietakeren må betale. Leietakeren skal levere boligen ryddet, rengjort og i samme stand som ved
+        innflytting, bortsett fra vanlig slit og elde og mangler utleieren selv skal rette (husleieloven § 10-2).</li>
+      <li><strong>Bildene</strong> gjøres mindre (høyst 1600 punkter på den lengste siden) og lagres på nytt som JPEG,
+        uten bildeinformasjon som GPS-posisjon. Fingeravtrykket gjelder bildet slik det ligger i protokollen.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kilder-tittel">
+    <h2 id="kilder-tittel">Forutsetninger og kilder</h2>
+    <ul>
+      <li>Det er ingen regler om protokoll i husleieloven i dag. Husleielovutvalget foreslo i NOU 2024: 19, kapittel 13,
+        at loven skal oppfordre partene til å gå gjennom boligen sammen og føre protokoll ved inn- og utflytting, signert
+        av begge. <a href="https://www.regjeringen.no/no/dokumenter/nou-2024-19/id3059742/">NOU 2024: 19 Ny boligleielov</a>
+        (2024, sjekket 2026-12-16).</li>
+      <li>Husbanken anbefaler en innflyttingsprotokoll som er datert og signert av begge, bilder, og å lese av strøm- og
+        vannmålere ved inn- og utflytting. <a href="https://www.husbanken.no/husleie/inn-og-utflytting/">Husbanken: Inn- og
+        utflytting</a> (sjekket 2026-12-16).</li>
+      <li>Krav til boligen ved innflytting: <a href="https://lovdata.no/lov/1999-03-26-17/§2-2">husleieloven § 2-2</a>.
+        Melde fra om mangler: <a href="https://lovdata.no/lov/1999-03-26-17/§2-8">§ 2-8</a> og
+        <a href="https://husbanken.no/husleie/inn-og-utflytting/reklamasjon/">Husbanken om reklamasjon</a>.
+        Leietakerens vedlikehold (blant annet låser, kraner, røykvarslere): <a href="https://lovdata.no/lov/1999-03-26-17/§5-3">§ 5-3</a>.</li>
+      <li>Tilbakelevering og utleierens krav: <a href="https://lovdata.no/lov/1999-03-26-17/§10-2">husleieloven § 10-2</a>
+        og <a href="https://lovdata.no/lov/1999-03-26-17/§10-3">§ 10-3</a>. Depositum og femukersfristen:
+        <a href="https://lovdata.no/lov/1999-03-26-17/§3-5">§ 3-5</a> og
+        <a href="https://www.husbanken.no/husleie/depositum-og-garanti/">Husbanken om depositum</a>. Loven er sjekket
+        2026-12-16 (sist endret ved lov 12. juni 2026 nr. 22).</li>
+      <li>Uenighet om depositum eller skader kan tas til Husleietvistutvalget:
+        <a href="https://www.husbanken.no/husleie/konfliktlosing/">Husbanken: Konfliktløsning</a>.</li>
+      <li>Fingeravtrykket er SHA-256 fra <a href="https://doi.org/10.6028/NIST.FIPS.180-4">NIST FIPS 180-4</a>, regnet ut
+        med nettleserens innebygde <a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest">Web Crypto</a>.
+        Kalenderfila følger <a href="https://www.rfc-editor.org/rfc/rfc5545">RFC 5545</a>.</li>
+      <li>Romlisten er et forslag. Legg til, fjern og gi nytt navn til rom og punkter så de passer boligen.</li>
+    </ul>
+    <p class="ikke-rad">Dette er et hjelpemiddel, ikke juridisk rådgivning. Les reglene hos
+      <a href="https://lovdata.no/lov/1999-03-26-17">Lovdata</a> og <a href="https://www.husbanken.no/husleie/">Husbanken</a>.</p>
+  </section>
+</main>
+
+<div id="utskrift" aria-hidden="true"></div>
+
+<footer>
+  <p>Et gratis verktøy fra <a href="https://boligstats.no">BoligStats</a> ·
+    <a href="https://github.com/glumbis/BoligStats-Opensource/tree/main/tools/innflyttingsprotokoll-med-bilder">Kildekode (MIT)</a></p>
+</footer>
+</body>
+</html>

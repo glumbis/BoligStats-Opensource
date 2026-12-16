@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="t">Vedtatt omdisponert dyrka jord, 2015–2025</title><desc id="d">Dekar per år, til andre formål enn landbruk. Vedtak, ikke faktisk nedbygging.. 2015: 6 313 dekar; 2016: 6 337 dekar; 2017: 3 894 dekar; 2018: 3 591 dekar; 2019: 3 803 dekar; 2020: 4 604 dekar; 2021: 2 956 dekar; 2022: 3 528 dekar; 2023: 2 787 dekar; 2024: 2 479 dekar; 2025: 1 793 dekar. Jordvernmål: maks 2 000 dekar innen 2030. Kilde: SSB/KOSTRA, Statistikkbanken tabell 11776. Mål: jordvernstrategien 2023.</desc>
+<rect width="760" height="440" fill="#ffffff"/>
+<text x="20" y="32" font-size="18" font-weight="600" fill="#191919">Vedtatt omdisponert dyrka jord, 2015–2025</text>
+<text x="20" y="54" font-size="13" fill="#666666">Dekar per år, til andre formål enn landbruk. Vedtak, ikke faktisk nedbygging.</text>
+<line x1="70" y1="370.0" x2="730" y2="370.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="62" y="374.0" font-size="12" fill="#666666" text-anchor="end">0</text>
+<line x1="70" y1="331.42857142857144" x2="730" y2="331.42857142857144" stroke="#e5e5e5" stroke-width="1"/>
+<text x="62" y="335.42857142857144" font-size="12" fill="#666666" text-anchor="end">1 000</text>
+<line x1="70" y1="292.8571428571429" x2="730" y2="292.8571428571429" stroke="#e5e5e5" stroke-width="1"/>
+<text x="62" y="296.8571428571429" font-size="12" fill="#666666" text-anchor="end">2 000</text>
+<line x1="70" y1="254.28571428571428" x2="730" y2="254.28571428571428" stroke="#e5e5e5" stroke-width="1"/>
+<text x="62" y="258.2857142857143" font-size="12" fill="#666666" text-anchor="end">3 000</text>
+<line x1="70" y1="215.71428571428572" x2="730" y2="215.71428571428572" stroke="#e5e5e5" stroke-width="1"/>
+<text x="62" y="219.71428571428572" font-size="12" fill="#666666" text-anchor="end">4 000</text>
+<line x1="70" y1="177.14285714285714" x2="730" y2="177.14285714285714" stroke="#e5e5e5" stroke-width="1"/>
+<text x="62" y="181.14285714285714" font-size="12" fill="#666666" text-anchor="end">5 000</text>
+<line x1="70" y1="138.57142857142858" x2="730" y2="138.57142857142858" stroke="#e5e5e5" stroke-width="1"/>
+<text x="62" y="142.57142857142858" font-size="12" fill="#666666" text-anchor="end">6 000</text>
+<line x1="70" y1="100.0" x2="730" y2="100.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="62" y="104.0" font-size="12" fill="#666666" text-anchor="end">7 000</text>
+<path d="M77.0,370 v-239.50142857142856 a4,4 0 0 1 4,-4 h38.0 a4,4 0 0 1 4,4 v239.50142857142856 z" fill="#257de0"/>
+<text x="100.0" y="388" font-size="12" fill="#191919" text-anchor="middle">2015</text>
+<text x="100.0" y="118.49857142857144" font-size="12" fill="#191919" text-anchor="middle">6 313</text>
+<path d="M137.0,370 v-240.4155714285714 a4,4 0 0 1 4,-4 h38.0 a4,4 0 0 1 4,4 v240.4155714285714 z" fill="#257de0"/>
+<text x="160.0" y="388" font-size="12" fill="#191919" text-anchor="middle">2016</text>
+<path d="M197.0,370 v-146.18557142857142 a4,4 0 0 1 4,-4 h38.0 a4,4 0 0 1 4,4 v146.18557142857142 z" fill="#257de0"/>
+<text x="220.0" y="388" font-size="12" fill="#191919" text-anchor="middle">2017</text>
+<path d="M257.0,370 v-134.50228571428573 a4,4 0 0 1 4,-4 h38.0 a4,4 0 0 1 4,4 v134.50228571428573 z" fill="#257de0"/>
+<text x="280.0" y="388" font-size="12" fill="#191919" text-anchor="middle">2018</text>
+<path d="M317.0,370 v-142.68714285714285 a4,4 0 0 1 4,-4 h38.0 a4,4 0 0 1 4,4 v142.68714285714285 z" fill="#257de0"/>
+<text x="340.0" y="388" font-size="12" fill="#191919" text-anchor="middle">2019</text>
+<path d="M377.0,370 v-173.60214285714287 a4,4 0 0 1 4,-4 h38.0 a4,4 0 0 1 4,4 v173.60214285714287 z" fill="#257de0"/>
+<text x="400.0" y="388" font-size="12" fill="#191919" text-anchor="middle">2020</text>
+<text x="400.0" y="184.39785714285713" font-size="12" fill="#191919" text-anchor="middle">4 604</text>
+<path d="M437.0,370 v-110.00557142857144 a4,4 0 0 1 4,-4 h38.0 a4,4 0 0 1 4,4 v110.00557142857144 z" fill="#257de0"/>
+<text x="460.0" y="388" font-size="12" fill="#191919" text-anchor="middle">2021</text>
+<path d="M497.0,370 v-132.09157142857143 a4,4 0 0 1 4,-4 h38.0 a4,4 0 0 1 4,4 v132.09157142857143 z" fill="#257de0"/>
+<text x="520.0" y="388" font-size="12" fill="#191919" text-anchor="middle">2022</text>
+<path d="M557.0,370 v-103.5062857142857 a4,4 0 0 1 4,-4 h38.0 a4,4 0 0 1 4,4 v103.5062857142857 z" fill="#257de0"/>
+<text x="580.0" y="388" font-size="12" fill="#191919" text-anchor="middle">2023</text>
+<path d="M617.0,370 v-91.60314285714287 a4,4 0 0 1 4,-4 h38.0 a4,4 0 0 1 4,4 v91.60314285714287 z" fill="#257de0"/>
+<text x="640.0" y="388" font-size="12" fill="#191919" text-anchor="middle">2024</text>
+<path d="M677.0,370 v-65.1585714285714 a4,4 0 0 1 4,-4 h38.0 a4,4 0 0 1 4,4 v65.1585714285714 z" fill="#257de0"/>
+<text x="700.0" y="388" font-size="12" fill="#191919" text-anchor="middle">2025</text>
+<line x1="70" y1="292.8571428571429" x2="730" y2="292.8571428571429" stroke="#191919" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="20" y1="76" x2="50" y2="76" stroke="#191919" stroke-width="2" stroke-dasharray="6 4"/><text x="58" y="80" font-size="13" fill="#191919">Jordvernmål: maks 2 000 dekar innen 2030</text>
+<text x="20" y="420" font-size="12" fill="#666666">Kilde: SSB/KOSTRA, Statistikkbanken tabell 11776. Mål: jordvernstrategien 2023.</text></svg>

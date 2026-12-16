@@ -1,0 +1,11 @@
+# Kilde: Finans Norge, Klimarapport 2026, figur 1 "Erstatningsfordeling etter vær og naturskader 2016-2025" (Finans Norge og Norsk Naturskadepool, KPI-justert til 2025-kroner). https://www.finansnorge.no/siteassets/statistikk-og-analyse/klimarapport/finans-norges-klimarapport-2026.pdf Lest 2026-12-16. Ordning: naturskade = dekket av naturskadeforsikringen etter lov om naturskadeforsikring § 1; vanlig = dekket av ordinær bygnings- og innboforsikring. Andelene er avrundet av kilden og summerer til 101.
+# Lisens: Finans Norge oppgir ingen åpen lisens for rapporten. Tallene er gjengitt som fakta med kildehenvisning; gjenbruk bør kreditere «Kilde: Finans Norge og Norsk Naturskadepool». BoligStats' sammenstilling (kolonnen ordning): CC BY 4.0.
+skadetype,andel_prosent,ordning
+Vanninntrenging utenfra,29,vanlig
+Storm,18,naturskade
+Stopp i avløp og tilbakeslag,17,vanlig
+Flom,12,naturskade
+Frost,12,vanlig
+Skred,8,naturskade
+Lynskader,4,vanlig
+Stormflo,1,naturskade

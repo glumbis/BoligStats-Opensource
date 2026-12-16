@@ -1,0 +1,21 @@
+name: Idé / Idea
+description: A free tool, app, paper or story you would like to see here.
+labels: [idea]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options: [Tool, App, Paper, Local story, Short story]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Hva skal den gjøre eller handle om? / What should it do or cover?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Hvem trenger den, og hva koster den i dag? / Who needs it, and what does it cost today?

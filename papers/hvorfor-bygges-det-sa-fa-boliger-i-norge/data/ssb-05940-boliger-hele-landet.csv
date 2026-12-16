@@ -1,0 +1,30 @@
+# Kilde: SSB tabell 05940, Boligbygg, hele landet, summert over alle bygningstyper. Hentet 2026-12-16 fra https://www.ssb.no/statbank/table/05940
+# Lisens: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), Statistisk sentralbyraa (SSB), se https://www.ssb.no/diverse/lisens. Beregninger: BoligStats.
+# "igangsettingstillatelser" = boliger som fikk igangsettingstillatelse; "fullforte" = boliger med ferdigattest eller midlertidig brukstillatelse.
+ar,igangsettingstillatelser,fullforte
+2000,23550,19534
+2001,25266,23400
+2002,22980,21744
+2003,23177,21405
+2004,29999,23609
+2005,31608,29544
+2006,33314,28554
+2007,32520,30970
+2008,25950,28640
+2009,19748,21783
+2010,21145,17832
+2011,27735,20046
+2012,30189,26267
+2013,30450,28496
+2014,27250,28100
+2015,31301,28137
+2016,36203,29394
+2017,35273,31557
+2018,31647,32844
+2019,31643,30373
+2020,29948,29604
+2021,30091,28397
+2022,29727,28056
+2023,22778,27975
+2024,18679,24032
+2025,20184,19498

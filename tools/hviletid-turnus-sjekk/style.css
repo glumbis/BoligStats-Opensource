@@ -1,0 +1,142 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1b1f24;
+  --dempet: #4a5360;
+  --kant: #c9d0d8;
+  --flate: #f3f5f7;
+  --lenke: #0b57a4;
+  --fokus: #0b57a4;
+  --knapp: #0b57a4;
+  --knapp-fg: #ffffff;
+  --ok-bg: #e4f3e8;
+  --ok-fg: #14532d;
+  --avtale-bg: #fff2cc;
+  --avtale-fg: #5c3d00;
+  --grense-bg: #fde2e1;
+  --grense-fg: #7f1d1d;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171b;
+    --fg: #e8ebee;
+    --dempet: #aab3bd;
+    --kant: #3a424c;
+    --flate: #1e2329;
+    --lenke: #8cc4ff;
+    --fokus: #8cc4ff;
+    --knapp: #8cc4ff;
+    --knapp-fg: #0d1117;
+    --ok-bg: #173323;
+    --ok-fg: #b6e8c6;
+    --avtale-bg: #3a2e0a;
+    --avtale-fg: #ffe08a;
+    --grense-bg: #43191a;
+    --grense-fg: #ffc4c1;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+main, footer {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 1rem 0 0.75rem; }
+h2 { font-size: 1.3rem; margin: 2rem 0 0.5rem; }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 0.25rem; }
+
+a { color: var(--lenke); }
+
+.ingress { font-size: 1.1rem; }
+.merk, .hjelp, .detalj, footer { color: var(--dempet); }
+.hjelp { margin: 0.25rem 0 0.5rem; font-size: 0.95rem; }
+
+form, #sammendrag-del {
+  background: var(--flate);
+  border: 1px solid var(--kant);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin: 1.25rem 0;
+}
+
+label { display: block; font-weight: 600; margin-top: 1rem; }
+label:first-child { margin-top: 0; }
+
+textarea, select, input[type="file"] {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--kant);
+  border-radius: 0.375rem;
+  padding: 0.5rem;
+}
+
+textarea { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.95rem; }
+
+.knapper { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.375rem;
+  border: 2px solid var(--knapp);
+  background: var(--knapp);
+  color: var(--knapp-fg);
+  cursor: pointer;
+}
+
+button.sekundaer { background: transparent; color: var(--knapp); }
+
+:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
+
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.9em; }
+
+.tall { padding-left: 1.2rem; }
+
+ul.funn { list-style: none; padding: 0; }
+ul.funn li { padding: 0.5rem 0; border-bottom: 1px solid var(--kant); }
+.detalj { display: block; font-size: 0.95rem; }
+
+.merke {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.25rem;
+}
+.merke.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.merke.avtale { background: var(--avtale-bg); color: var(--avtale-fg); }
+.merke.grense { background: var(--grense-bg); color: var(--grense-fg); }
+
+.ok-tekst { color: var(--ok-fg); }
+.feil li { color: var(--grense-fg); }
+.status { font-weight: 600; }
+#sammendrag-utskrift { display: none; }
+
+footer { font-size: 0.9rem; border-top: 1px solid var(--kant); margin-top: 2rem; }
+
+@media print {
+  form, .knapper, #kopier-status, footer a[href*="github"] { display: none; }
+  body { background: #fff; color: #000; }
+  #sammendrag, label[for="sammendrag"] { display: none; }
+  #sammendrag-utskrift { display: block; white-space: pre-wrap; font-size: 10pt; }
+  #sammendrag-del { border: none; padding: 0; }
+  .merke { border: 1px solid #000; background: none; color: #000; }
+}

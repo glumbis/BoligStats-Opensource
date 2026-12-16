@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="820" height="420" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="t">Boliger med igangsettingstillatelse og fullførte boliger, 2000–2025</title><desc id="d">Hele landet, antall boliger per år Kilde: SSB tabell 05940 (hentet 2026-12-16). Data: data/ssb-05940-boliger-hele-landet.csv</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="70" y="28" font-size="17" font-weight="600" fill="#111">Boliger med igangsettingstillatelse og fullførte boliger, 2000–2025</text>
+<text x="70" y="48" font-size="13" fill="#555">Hele landet, antall boliger per år</text>
+<line x1="70" x2="580" y1="360" y2="360" stroke="#e5e5e5"/><text x="62" y="364" font-size="12" text-anchor="end" fill="#555">15 000</text>
+<line x1="70" x2="580" y1="302" y2="302" stroke="#e5e5e5"/><text x="62" y="306" font-size="12" text-anchor="end" fill="#555">20 000</text>
+<line x1="70" x2="580" y1="244" y2="244" stroke="#e5e5e5"/><text x="62" y="248" font-size="12" text-anchor="end" fill="#555">25 000</text>
+<line x1="70" x2="580" y1="186" y2="186" stroke="#e5e5e5"/><text x="62" y="190" font-size="12" text-anchor="end" fill="#555">30 000</text>
+<line x1="70" x2="580" y1="128" y2="128" stroke="#e5e5e5"/><text x="62" y="132" font-size="12" text-anchor="end" fill="#555">35 000</text>
+<line x1="70" x2="580" y1="70" y2="70" stroke="#e5e5e5"/><text x="62" y="74" font-size="12" text-anchor="end" fill="#555">40 000</text>
+<text x="70" y="380" font-size="12" text-anchor="middle" fill="#555">2000</text>
+<text x="172" y="380" font-size="12" text-anchor="middle" fill="#555">2005</text>
+<text x="274" y="380" font-size="12" text-anchor="middle" fill="#555">2010</text>
+<text x="376" y="380" font-size="12" text-anchor="middle" fill="#555">2015</text>
+<text x="478" y="380" font-size="12" text-anchor="middle" fill="#555">2020</text>
+<text x="580" y="380" font-size="12" text-anchor="middle" fill="#555">2025</text>
+<polyline fill="none" stroke="#c2410c" stroke-width="2.5"  points="70.0,260.8 90.4,240.9 110.8,267.4 131.2,265.1 151.6,186.0 172.0,167.3 192.4,147.6 212.8,156.8 233.2,233.0 253.6,304.9 274.0,288.7 294.4,212.3 314.8,183.8 335.2,180.8 355.6,217.9 376.0,170.9 396.4,114.0 416.8,124.8 437.2,166.9 457.6,166.9 478.0,186.6 498.4,184.9 518.8,189.2 539.2,269.8 559.6,317.3 580.0,299.9"/>
+<circle cx="580" cy="299.8656" r="3.5" fill="#c2410c"/><text x="588" y="297.8656" font-size="12" fill="#c2410c">Igangsettingstillatelser (20 184)</text>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6 4" points="70.0,307.4 90.4,262.6 110.8,281.8 131.2,285.7 151.6,260.1 172.0,191.3 192.4,202.8 212.8,174.7 233.2,201.8 253.6,281.3 274.0,327.1 294.4,301.5 314.8,229.3 335.2,203.4 355.6,208.0 376.0,207.6 396.4,193.0 416.8,167.9 437.2,153.0 457.6,181.7 478.0,190.6 498.4,204.6 518.8,208.6 539.2,209.5 559.6,255.2 580.0,307.8"/>
+<circle cx="580" cy="307.8232" r="3.5" fill="#1d4ed8"/><text x="588" y="320.8232" font-size="12" fill="#1d4ed8">Fullførte (19 498)</text>
+<text x="70" y="406" font-size="11" fill="#777">Kilde: SSB tabell 05940 (hentet 2026-12-16). Data: data/ssb-05940-boliger-hele-landet.csv</text>
+</svg>

@@ -1,0 +1,9 @@
+# Kilder: SSB, Kommunal vannforsyning (KOSTRA), oppdatert 2026-06-15, https://www.ssb.no/natur-og-miljo/vann-og-avlop/statistikk/kommunal-vannforsyning
+# SSB, Kommunale avløp 2024, Rapporter 2025/35, kapittel 3.6
+# Mål: Helse- og omsorgsdepartementet og Klima- og miljødepartementet, Nasjonale mål for vann og helse med gjennomføringsplan (2024), mål M8, M9, M22 og M24
+# Lisens: SSB-tallene er under CC BY 4.0 (https://www.ssb.no/diverse/lisens), oppgi SSB som kilde. Målverdiene er fra et dokument utgitt av departementene og er uten opphavsrettslig vern (åndsverkloven § 14).
+indikator,faktisk_verdi,ar_faktisk,nasjonalt_mal,mal_innen,enhet
+Fornyelse vannledningsnett (snitt siste tre år),0.57,2025,1.2,2033,prosent per år
+Fornyelse spillvannsnett,0.67,2024,1.0,2033,prosent per år
+Lekkasje av drikkevann,29.7,2025,25,2033,prosent av levert vann (faktisk: landssnitt; mål: under 25 i hvert vannforsyningssystem)
+Felles spill- og overvannsnett,6030,2024,5000,2033,kilometer (mål: under)

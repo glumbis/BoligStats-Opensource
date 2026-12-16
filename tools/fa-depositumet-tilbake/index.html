@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Få depositumet tilbake: femukersfrist, brev til banken og rentesjekk</title>
+  <meta name="description" content="Gratis for leietakere: regn ut femukersfristen for depositum etter husleieloven § 3-5, lag brev til banken og utleieren, og sjekk renten på kontoen.">
+  <meta property="og:title" content="Få depositumet tilbake: frister, brev og rentesjekk">
+  <meta property="og:description" content="Se hvor depositumssaken din står, når fristen går ut, og få ferdige brev til banken og utleieren. Gratis, og ingenting forlater nettleseren.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Få depositumet tilbake",
+    "description": "Regner ut femukersfristen for depositum etter husleieloven § 3-5, lager brev til banken og utleieren og sjekker renten på depositumskontoen.",
+    "inLanguage": "nb",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Alle med nettleser",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+    "license": "https://opensource.org/licenses/MIT",
+    "publisher": { "@type": "Organization", "name": "BoligStats", "url": "https://boligstats.no" }
+  }
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Få depositumet tilbake</h1>
+  <p class="ingress">Svar på noen spørsmål, så ser du hvor saken står etter husleieloven, når fristen går ut, og får ferdige brev til banken og utleieren. Alt skjer i nettleseren din: ingenting du skriver, sendes noe sted eller lagres.</p>
+  <p class="merk">Verktøyet regner ut frister og lager brev. Det kan ikke vurdere om utleieren har rett i et krav, for eksempel om noe er skade eller vanlig slitasje.</p>
+
+  <form id="skjema" novalidate>
+    <fieldset>
+      <legend>Hvor står saken?</legend>
+      <div class="valg"><input type="radio" name="situasjon" id="s-pagar" value="pagar"><label for="s-pagar">Jeg bor der fortsatt, leieforholdet er ikke slutt</label></div>
+      <div class="valg"><input type="radio" name="situasjon" id="s-ikkeKrevd" value="ikkeKrevd"><label for="s-ikkeKrevd">Leieforholdet er slutt, jeg har ikke bedt banken om pengene ennå</label></div>
+      <div class="valg"><input type="radio" name="situasjon" id="s-krevd" value="krevd"><label for="s-krevd">Jeg har bedt banken betale ut, og banken har varslet utleieren</label></div>
+      <div class="valg"><input type="radio" name="situasjon" id="s-utleierKreverLeie" value="utleierKreverLeie"><label for="s-utleierKreverLeie">Banken har varslet meg om at utleieren krever skyldig leie fra kontoen</label></div>
+      <div class="valg"><input type="radio" name="situasjon" id="s-sak" value="sak"><label for="s-sak">Utleieren har klaget saken inn til Husleietvistutvalget eller retten</label></div>
+      <div class="valg"><input type="radio" name="situasjon" id="s-ulovlig" value="ulovlig"><label for="s-ulovlig">Depositumet ble betalt kontant eller til utleierens egen konto</label></div>
+    </fieldset>
+
+    <div class="felt" data-vis="krevd utleierKreverLeie" hidden>
+      <label for="varselDato">Datoen banken sendte varselet</label>
+      <input type="date" id="varselDato" name="varselDato">
+      <p class="hjelp">Står i brevet eller e-posten fra banken. Fristen regnes fra denne dagen.</p>
+    </div>
+    <div class="felt" data-vis="krevd" hidden>
+      <label for="kravDato">Datoen du ba banken om pengene (hvis du ikke vet når varselet ble sendt)</label>
+      <input type="date" id="kravDato" name="kravDato">
+    </div>
+    <div class="felt" data-vis="utleierKreverLeie" hidden>
+      <label for="sammeBank">Ble leien betalt til en konto i samme bank som depositumet?</label>
+      <select id="sammeBank" name="sammeBank">
+        <option value="vetIkke">Vet ikke</option>
+        <option value="ja">Ja</option>
+        <option value="nei">Nei</option>
+      </select>
+    </div>
+
+    <fieldset>
+      <legend>Beløp og rente <span class="valgfritt">(valgfritt)</span></legend>
+      <div class="rad">
+        <div class="felt">
+          <label for="depositum">Depositum (kr)</label>
+          <input type="text" id="depositum" name="depositum" inputmode="numeric" autocomplete="off">
+        </div>
+        <div class="felt">
+          <label for="manedsleie">Leie per måned (kr)</label>
+          <input type="text" id="manedsleie" name="manedsleie" inputmode="numeric" autocomplete="off">
+        </div>
+      </div>
+      <div class="rad">
+        <div class="felt">
+          <label for="depositumsrente">Rente på depositumskontoen (%)</label>
+          <input type="text" id="depositumsrente" name="depositumsrente" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="felt">
+          <label for="sparerente">Rente på bankens vanligste sparekonto (%)</label>
+          <input type="text" id="sparerente" name="sparerente" inputmode="decimal" autocomplete="off">
+        </div>
+      </div>
+      <p class="hjelp">Rentene finner du i nettbanken eller på bankens prisliste. Bruk sparekontoen med flytende rente som de fleste kundene har.</p>
+    </fieldset>
+
+    <details>
+      <summary>Opplysninger til brevene <span class="valgfritt">(valgfritt)</span></summary>
+      <p class="hjelp">Det du ikke fyller ut, står som [hakeparentes] i brevet, så du kan skrive det inn selv.</p>
+      <div class="rad">
+        <div class="felt"><label for="navn">Ditt navn</label><input type="text" id="navn" name="navn" autocomplete="name"></div>
+        <div class="felt"><label for="utleier">Utleierens navn</label><input type="text" id="utleier" name="utleier" autocomplete="off"></div>
+      </div>
+      <div class="felt"><label for="bolig">Adressen du leide</label><input type="text" id="bolig" name="bolig" autocomplete="off"></div>
+      <div class="rad">
+        <div class="felt"><label for="bank">Banken der depositumet står</label><input type="text" id="bank" name="bank" autocomplete="off"></div>
+        <div class="felt"><label for="depositumskonto">Depositumskontoens nummer</label><input type="text" id="depositumskonto" name="depositumskonto" inputmode="numeric" autocomplete="off"></div>
+      </div>
+      <div class="felt"><label for="utbetalingskonto">Kontonummeret pengene skal til</label><input type="text" id="utbetalingskonto" name="utbetalingskonto" inputmode="numeric" autocomplete="off"></div>
+    </details>
+
+    <button type="submit" class="hoved">Vis hvor saken står</button>
+  </form>
+
+  <section id="resultat" aria-live="polite" aria-labelledby="resultat-tittel" hidden>
+    <h2 id="resultat-tittel">Slik står saken</h2>
+    <p id="overskrift" class="overskrift"></p>
+    <div id="fristboks" class="fristboks" hidden>
+      <p><span id="frist-etikett"></span> <strong id="frist-dato"></strong></p>
+      <button type="button" id="kalender">Legg fristen i kalenderen (.ics)</button>
+    </div>
+    <ul id="punkter"></ul>
+    <ul id="feil" class="feil"></ul>
+  </section>
+
+  <section id="brev-bank" class="brev" hidden aria-labelledby="brev-bank-tittel">
+    <h2 id="brev-bank-tittel">Brev til banken</h2>
+    <p class="hjelp">Send det som e-post eller brev, eller lim det inn i bankens skjema. Du kan endre teksten her før du kopierer.</p>
+    <label for="tekst-bank" class="skjult">Brevet til banken</label>
+    <textarea id="tekst-bank" rows="16"></textarea>
+    <div class="knapper">
+      <button type="button" data-kopier="tekst-bank">Kopier tekst</button>
+      <button type="button" data-skriv="tekst-bank">Skriv ut</button>
+    </div>
+  </section>
+
+  <section id="brev-utleier" class="brev" hidden aria-labelledby="brev-utleier-tittel">
+    <h2 id="brev-utleier-tittel">Brev til utleieren</h2>
+    <label for="tekst-utleier" class="skjult">Brevet til utleieren</label>
+    <textarea id="tekst-utleier" rows="16"></textarea>
+    <div class="knapper">
+      <button type="button" data-kopier="tekst-utleier">Kopier tekst</button>
+      <button type="button" data-skriv="tekst-utleier">Skriv ut</button>
+    </div>
+  </section>
+  <p id="melding" class="melding" role="status" aria-live="polite"></p>
+
+  <section aria-labelledby="slik">
+    <h2 id="slik">Slik virker reglene</h2>
+    <ul>
+      <li>Depositumet skal stå på en egen konto i ditt navn. Så lenge du bor der, kan verken du eller utleieren ta ut pengene alene, men du kan få rentene utbetalt.</li>
+      <li>Når leieforholdet er slutt, kan pengene betales ut med en gang hvis den andre parten gir skriftlig samtykke.</li>
+      <li>Du kan også be banken betale ut. Det holder med en e-post eller et brev. Banken varsler da utleieren, og utleieren har <strong>fem uker</strong> fra varselet ble sendt.</li>
+      <li>Innen de fem ukene kan utleieren bare stoppe utbetalingen ved å vise dokumentasjon: skyldig leie til en leiekonto i samme bank, ditt skriftlige samtykke, en dom, eller at saken er klaget inn til Husleietvistutvalget eller retten. Skjer ikke det, skal banken betale til deg.</li>
+      <li>Krever utleieren dokumentert skyldig leie, er det omvendt: da har du fem uker fra bankens varsel til å vise at du har klaget saken inn.</li>
+      <li>Fem uker ender på samme ukedag som varselet ble sendt. Er den dagen en lørdag, søndag eller helligdag (også 1. og 17. mai), går fristen til neste virkedag. Julaften og nyttårsaften står ikke på listen over helligdager i helligdagsloven.</li>
+      <li>Kontoen skal ha «vanlige rentevilkår». Forbrukertilsynet mener det betyr minst samme rente som bankens vanligste sparekonto med flytende rente.</li>
+      <li>Depositumet kan være høyst seks måneders leie.</li>
+    </ul>
+    <p>Er du uenig med banken, klager du skriftlig til banken først. Sier banken nei, kan du klage gratis til Finansklagenemnda. Er du uenig med utleieren, avgjør Husleietvistutvalget saken.</p>
+  </section>
+
+  <section aria-labelledby="kilder">
+    <h2 id="kilder">Forutsetninger og kilder</h2>
+    <ul>
+      <li>Reglene gjelder leie av bolig. Garanti i stedet for depositum (§ 3-6) er ikke med.</li>
+      <li>Fristen regnes fra datoen banken <em>sendte</em> varselet. Har du bare datoen du ba om pengene, viser verktøyet den tidligste mulige fristen.</li>
+      <li>Renten per år er et grovt anslag: beløp ganger rentesats, uten rentes rente og før skatt.</li>
+      <li>Brevene er forslag. Les dem og endre det som ikke passer saken din.</li>
+    </ul>
+    <p>Lovtekst og kilder, sjekket <span id="sjekket">16. desember 2026</span>:</p>
+    <ul class="kildeliste">
+      <li><a href="https://lovdata.no/lov/1999-03-26-17/§3-5">Husleieloven § 3-5 Depositum (Lovdata)</a></li>
+      <li><a href="https://lovdata.no/lov/1999-03-26-17/§3-7">Husleieloven § 3-7 Forbud mot andre ytelser (Lovdata)</a></li>
+      <li><a href="https://lovdata.no/lov/1999-03-26-17/§1-6">Husleieloven § 1-6 Beregning av frister (Lovdata)</a></li>
+      <li><a href="https://lovdata.no/lov/1915-08-13-5/§148">Domstolsloven § 148</a> og <a href="https://lovdata.no/lov/1915-08-13-5/§149">§ 149</a> om hvordan frister regnes (Lovdata)</li>
+      <li><a href="https://lovdata.no/lov/1995-02-24-12/§2">Helligdagsloven § 2</a> og <a href="https://lovdata.no/lov/1947-04-26-1/§1">lov om 1. og 17. mai § 1</a> (Lovdata)</li>
+      <li><a href="https://www.forbrukertilsynet.no/wp-content/uploads/2026/02/veiledningsbrev-depositum.pdf">Forbrukertilsynet: veiledning til bankene om depositumskontoer, 6. februar 2026 (PDF)</a></li>
+      <li><a href="https://www.husbanken.no/husleie/depositum-og-garanti/">Husleietvistutvalget: Depositum og garanti</a></li>
+      <li><a href="https://www.husbanken.no/husleie/konfliktlosing/send-inn-klage/">Husleietvistutvalget: Send inn klage (gebyr for leietaker 269 kr)</a></li>
+      <li><a href="https://www.finkn.no/bank/klageguide">Finansklagenemnda: Slik klager du på bank</a></li>
+    </ul>
+    <p class="ikke-rad"><strong>Ikke juridisk rådgivning.</strong> Verktøyet gir en oversikt over reglene og kan ta feil i din sak. Les <a href="https://lovdata.no/lov/1999-03-26-17/§3-5">lovteksten</a>, og få hjelp fra en leieboerforening eller en advokat hvis det står mye på spill.</p>
+  </section>
+</main>
+
+<div id="utskrift" class="utskrift" aria-hidden="true"></div>
+
+<footer>
+  <p>Et gratis verktøy fra <a href="https://boligstats.no">BoligStats</a> · <a href="https://github.com/glumbis/BoligStats-Opensource/tree/main/tools/fa-depositumet-tilbake">Kildekode (MIT)</a></p>
+</footer>
+</body>
+</html>

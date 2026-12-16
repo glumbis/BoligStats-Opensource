@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 290" width="820" height="290" role="img" aria-labelledby="t1 d1" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="t1">Residents in mapped quick clay hazard zones in Norway, November 2021, by hazard class</title>
+<desc id="d1">High hazard: 262 zones, 9,750 residents. Medium hazard: 1,178 zones, 45,120 residents. Low hazard: 935 zones, 56,270 residents. All 2,375 zones: 111,140 residents. Source: NOU 2022: 3, table 3.1, data from NVE.</desc>
+<rect width="820" height="290" fill="#ffffff"/>
+<text x="20" y="24" font-size="16" font-weight="600" fill="#1f2933">Residents in mapped quick clay zones, November 2021</text>
+<text x="20" y="42" font-size="12" fill="#4a5560">By hazard class of the zone. One bar = residents; number of zones in brackets. 2,375 zones and 111,140 residents in all.</text>
+<text x="190" y="89" font-size="13" fill="#1f2933" text-anchor="end">High hazard (262 zones)</text>
+<rect x="200" y="68" width="97.5" height="32" fill="#c2410c"/>
+<text x="305.5" y="89" font-size="12" fill="#1f2933">9,750</text>
+<text x="190" y="141" font-size="13" fill="#1f2933" text-anchor="end">Medium hazard (1,178 zones)</text>
+<rect x="200" y="120" width="451.2" height="32" fill="#f59e0b"/>
+<text x="659.2" y="141" font-size="12" fill="#1f2933">45,120</text>
+<text x="190" y="193" font-size="13" fill="#1f2933" text-anchor="end">Low hazard (935 zones)</text>
+<rect x="200" y="172" width="562.7" height="32" fill="#94a3b8"/>
+<text x="740" y="193" font-size="12" fill="#1f2933" text-anchor="end">56,270</text>
+<line x1="200" y1="60" x2="200" y2="212" stroke="#4a5560" stroke-width="1"/>
+<text x="20" y="240" font-size="11" fill="#4a5560">Hazard class (faregrad) is a rough estimate of how likely a slide is, from an overview mapping with few boreholes.</text>
+<text x="20" y="256" font-size="11" fill="#4a5560">It is not a measured probability. Zones often shrink or disappear when they are studied in detail.</text>
+<text x="20" y="276" font-size="11" fill="#4a5560">Source: NOU 2022: 3 På trygg grunn, table 3.1 (data from NVE). Chart: BoligStats, CC BY 4.0.</text>
+</svg>

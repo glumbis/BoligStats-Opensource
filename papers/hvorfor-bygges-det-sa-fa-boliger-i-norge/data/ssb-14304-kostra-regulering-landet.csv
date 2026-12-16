@@ -1,0 +1,14 @@
+# Kilde: SSB tabell 14304, KOSTRA-nøkkeltall for plan- og byggesaksbehandling, region "Landet". Hentet 2026-12-16 fra https://www.ssb.no/statbank/table/14304 . Tom celle = ikke oppgitt.
+# Lisens: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), Statistisk sentralbyraa (SSB), se https://www.ssb.no/diverse/lisens. Beregninger: BoligStats.
+ar,vedtatte_private_detaljreguleringer,saksbehandlingstid_planforslag_dager,andel_reguleringsplaner_med_innsigelse_prosent
+2015,1414,,23.8
+2016,1320,,19.1
+2017,1273,120,18.6
+2018,1167,121,26.3
+2019,975,128,26.5
+2020,966,134,30.2
+2021,835,138,32
+2022,861,143,31.4
+2023,861,145,36.8
+2024,712,149,39.1
+2025,651,153,41.4

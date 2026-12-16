@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Er husleieøkningen lovlig? Sjekk varselet mot KPI og husleieloven</title>
+  <meta name="description" content="Gratis sjekk for leietakere: er økningen i husleien innenfor KPI, kom varselet tidsnok, og har det gått ett år? Etter husleieloven § 4-2 og § 4-3, med svarbrev.">
+  <meta property="og:title" content="Er husleieøkningen lovlig? Sjekk varselet">
+  <meta property="og:description" content="Legg inn leien og datoene fra varselet, og se om økningen følger husleieloven: KPI-grensen, ett år og én måneds varsel. Gratis, og ingenting forlater nettleseren.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Er husleieøkningen lovlig?",
+    "description": "Sjekker et varsel om høyere husleie mot husleieloven § 4-2 (KPI-regulering) og § 4-3 (gjengs leie), og lager et svarbrev til utleieren.",
+    "inLanguage": "nb",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Alle med nettleser",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+    "license": "https://opensource.org/licenses/MIT",
+    "publisher": { "@type": "Organization", "name": "BoligStats", "url": "https://boligstats.no" }
+  }
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Er husleieøkningen lovlig?</h1>
+  <p class="ingress">Legg inn leien og datoene fra varselet du har fått, så sjekker verktøyet de tre reglene i husleieloven: KPI-grensen, ett år siden forrige endring og én måneds skriftlig varsel. Følger varselet ikke reglene, får du et svarbrev. Alt skjer i nettleseren din: ingenting du skriver, sendes noe sted eller lagres.</p>
+  <p class="merk">Verktøyet regner med KPI-tall fra SSB til og med november 2026. Om en leie er «gjengs leie», kan det ikke avgjøre.</p>
+
+  <form id="skjema" novalidate>
+    <fieldset>
+      <legend>Hva slags økning er det?</legend>
+      <div class="valg"><input type="radio" name="type" id="t-kpi" value="kpi" checked><label for="t-kpi">Vanlig årlig økning etter konsumprisindeksen (KPI). <span class="hjelp">Det vanligste.</span></label></div>
+      <div class="valg"><input type="radio" name="type" id="t-gjengs" value="gjengs"><label for="t-gjengs">Tilpasning til «gjengs leie», det vanlige nivået for liknende boliger. <span class="hjelp">Står det ikke i varselet, er det trolig KPI.</span></label></div>
+    </fieldset>
+
+    <div class="rad">
+      <div class="felt">
+        <label for="naLeie">Leien du betaler nå (kr per måned)</label>
+        <input type="text" id="naLeie" name="naLeie" inputmode="decimal" autocomplete="off" required>
+      </div>
+      <div class="felt">
+        <label for="nyLeie">Ny leie i varselet (kr per måned)</label>
+        <input type="text" id="nyLeie" name="nyLeie" inputmode="decimal" autocomplete="off" required>
+      </div>
+    </div>
+    <p class="hjelp">Bare selve husleien. Strøm, vann og fyring som betales etter forbruk, regnes ikke med.</p>
+
+    <div class="felt">
+      <label for="leieFra">Datoen leien du betaler nå begynte å gjelde</label>
+      <input type="date" id="leieFra" name="leieFra" required>
+      <p class="hjelp">Datoen for forrige økning, eller datoen leieforholdet startet hvis leien aldri er endret.</p>
+    </div>
+    <div class="felt" data-vis="gjengs" hidden>
+      <label for="uendretSiden">Datoen leieforholdet startet, eller sist leien ble endret på annen måte enn med KPI</label>
+      <input type="date" id="uendretSiden" name="uendretSiden">
+      <p class="hjelp">Har leien bare økt med KPI siden du flyttet inn, er det innflyttingsdatoen.</p>
+    </div>
+    <div class="rad">
+      <div class="felt">
+        <label for="varselDato">Datoen varselet ble sendt eller gitt deg</label>
+        <input type="date" id="varselDato" name="varselDato" required>
+      </div>
+      <div class="felt">
+        <label for="nyFra">Datoen den nye leien skal gjelde fra</label>
+        <input type="date" id="nyFra" name="nyFra" required>
+      </div>
+    </div>
+    <div class="felt">
+      <label for="skriftlig">Fikk du varselet skriftlig?</label>
+      <select id="skriftlig" name="skriftlig">
+        <option value="ja">Ja, skriftlig</option>
+        <option value="nei">Nei, bare muntlig</option>
+        <option value="">Vet ikke</option>
+      </select>
+    </div>
+
+    <details>
+      <summary>Har du KPI-tallet fra SSB? <span class="valgfritt">(valgfritt)</span></summary>
+      <p class="hjelp">Bruk dette hvis leien ble satt før år 2000, eller etter at nyere KPI-tall er kommet. Regn ut endringen i <a href="https://www.ssb.no/kalkulatorer/husleiekalkulator">SSBs husleiekalkulator</a> og skriv inn prosenten.</p>
+      <div class="felt">
+        <label for="kpiProsent">KPI-endring siden forrige leiefastsetting (%)</label>
+        <input type="text" id="kpiProsent" name="kpiProsent" inputmode="decimal" autocomplete="off">
+      </div>
+    </details>
+
+    <details>
+      <summary>Opplysninger til svarbrevet <span class="valgfritt">(valgfritt)</span></summary>
+      <p class="hjelp">Det du ikke fyller ut, står som [hakeparentes] i brevet, så du kan skrive det inn selv.</p>
+      <div class="rad">
+        <div class="felt"><label for="navn">Ditt navn</label><input type="text" id="navn" name="navn" autocomplete="name"></div>
+        <div class="felt"><label for="utleier">Utleierens navn</label><input type="text" id="utleier" name="utleier" autocomplete="off"></div>
+      </div>
+      <div class="rad">
+        <div class="felt"><label for="adresse">Adressen du leier</label><input type="text" id="adresse" name="adresse" autocomplete="off"></div>
+        <div class="felt"><label for="sted">Stedet du skriver fra</label><input type="text" id="sted" name="sted" autocomplete="address-level2"></div>
+      </div>
+    </details>
+
+    <button type="submit" class="hoved">Sjekk varselet</button>
+  </form>
+
+  <section id="resultat" tabindex="-1" aria-live="polite" aria-labelledby="resultat-tittel" hidden>
+    <h2 id="resultat-tittel">Resultat</h2>
+    <p id="overskrift" class="overskrift"></p>
+    <ul id="sjekker" class="sjekker"></ul>
+    <ul id="feil" class="feil"></ul>
+    <div id="forklaring"></div>
+  </section>
+
+  <section id="brev" class="brev" hidden aria-labelledby="brev-tittel">
+    <h2 id="brev-tittel">Svarbrev til utleieren</h2>
+    <p class="hjelp">Send det som e-post eller brev, og ta vare på en kopi. Les det, og endre det som ikke passer før du kopierer.</p>
+    <label for="brevtekst" class="skjult">Svarbrevet</label>
+    <textarea id="brevtekst" rows="18"></textarea>
+    <div class="knapper">
+      <button type="button" id="kopier">Kopier tekst</button>
+      <button type="button" id="skriv">Skriv ut</button>
+    </div>
+  </section>
+  <p id="melding" class="melding" role="status" aria-live="polite"></p>
+
+  <section aria-labelledby="slik">
+    <h2 id="slik">Slik er reglene</h2>
+    <h3>Vanlig økning etter KPI (husleieloven § 4-2)</h3>
+    <ul>
+      <li>Økningen kan ikke være større enn endringen i konsumprisindeksen (KPI) siden leien sist ble fastsatt. KPI måler hvor mye prisene har steget, og lages av SSB hver måned.</li>
+      <li>Den nye leien kan tidligst gjelde ett år etter at forrige leie begynte å gjelde.</li>
+      <li>Du skal få skriftlig varsel minst én måned før den nye leien skal gjelde.</li>
+    </ul>
+    <h3>Tilpasning til gjengs leie (§ 4-3)</h3>
+    <ul>
+      <li>Gjengs leie er vanlig leie for liknende boliger på liknende vilkår i leieforhold som allerede løper.</li>
+      <li>Leieforholdet må ha vart minst to år og seks måneder uten andre endringer enn KPI-økninger.</li>
+      <li>Kravet skal være skriftlig, og den nye leien kan tidligst gjelde seks måneder etter kravet og ett år etter forrige endring.</li>
+      <li>Blir dere ikke enige om hva som er gjengs leie, kan hver av dere kreve en takstnemnd (§ 12-2) eller klage til Husleietvistutvalget.</li>
+    </ul>
+    <h3>Hvis økningen ikke er lovlig</h3>
+    <ul>
+      <li>Snakk med utleieren først, eller send svarbrevet.</li>
+      <li>Har du betalt mer enn lovlig leie, kan du kreve forskjellen tilbake, med forsinkelsesrente fra dagen du betalte (§ 4-4).</li>
+      <li>Blir dere ikke enige, kan du klage til Husleietvistutvalget. Det koster 269 kr for en leietaker (i 2026).</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kilder">
+    <h2 id="kilder">Forutsetninger og kilder</h2>
+    <ul>
+      <li><strong>Hvilke KPI-måneder.</strong> Loven sier ikke nøyaktig hvilke måneder som skal brukes. Verktøyet regner derfor et spenn: fra måneden leien begynte å gjelde eller måneden før, til siste KPI-tall som var publisert da varselet kom eller måneden før den nye leien gjelder. Ligger økningen mellom det strengeste og det gunstigste taket, sier verktøyet at det er uklart.</li>
+      <li><strong>KPI-tall</strong> er SSBs totalindeks per måned (2025=100) fra januar 2000 til november 2026. SSB publiserer et nytt tall rundt den 10. i måneden etter. Taket rundes opp til hele kroner.</li>
+      <li><strong>Datoer</strong> regnes som i domstolsloven § 148, som husleieloven § 1-6 viser til: én måned fra 31. januar er 28. februar (29. i skuddår), og ett år fra 29. februar er 28. februar. Verktøyet flytter ikke datoene for helg og helligdag.</li>
+      <li><strong>Varselet</strong> regnes fra datoen det ble sendt, hvis det ble sendt på en forsvarlig måte, selv om det kom fram senere (§ 1-5).</li>
+      <li><strong>Verktøyet gjelder</strong> endring av leien for en bolig i et leieforhold som løper, ikke leien i en ny avtale. Ved leie av lokaler kan partene avtale andre regler (§ 1-2). For noen tjenesteboliger gjelder ikke §§ 4-2 og 4-3: boliger som staten stiller til disposisjon for stortingsrepresentanter og departementenes politiske ledelse, som kommunen, Opplysningsvesenets fond eller et kirkelig organ stiller til disposisjon for ansatte i Den norske kirke, og som Forsvaret stiller til disposisjon for eget personell (§ 11-3). KPI-grensen gjelder ikke for egen betaling for strøm, brensel, vann og avløp etter forbruk (§ 4-5).</li>
+      <li>Svarbrevet er et forslag. Les det og endre det som ikke passer saken din.</li>
+    </ul>
+    <p>Lovtekst, tall og kilder, sjekket 16. desember 2026:</p>
+    <ul class="kildeliste">
+      <li><a href="https://lovdata.no/lov/1999-03-26-17/§4-2">Husleieloven § 4-2 Indeksregulering (Lovdata)</a></li>
+      <li><a href="https://lovdata.no/lov/1999-03-26-17/§4-3">Husleieloven § 4-3 Tilpassing til gjengs leie (Lovdata)</a></li>
+      <li><a href="https://lovdata.no/lov/1999-03-26-17/§4-4">Husleieloven § 4-4 Tilbakebetaling av ulovlig leie (Lovdata)</a></li>
+      <li><a href="https://lovdata.no/lov/1999-03-26-17/§4-5">Husleieloven § 4-5 Unntak fra leieprisvernet (Lovdata)</a></li>
+      <li><a href="https://lovdata.no/lov/1999-03-26-17/§1-2">Husleieloven § 1-2</a>, <a href="https://lovdata.no/lov/1999-03-26-17/§1-5">§ 1-5</a> og <a href="https://lovdata.no/lov/1999-03-26-17/§1-6">§ 1-6</a> om meldinger og frister (Lovdata)</li>
+      <li><a href="https://lovdata.no/lov/1999-03-26-17/§11-3">Husleieloven § 11-3 Tjenestebolig</a> og <a href="https://lovdata.no/lov/1999-03-26-17/§12-2">§ 12-2 Takstnemnd</a> (Lovdata)</li>
+      <li><a href="https://lovdata.no/lov/1915-08-13-5/§148">Domstolsloven § 148 om hvordan frister regnes (Lovdata)</a></li>
+      <li><a href="https://www.ssb.no/statbank/table/14709">SSB tabell 14709: Konsumprisindeks per måned (2025=100)</a>, lisens <a href="https://www.ssb.no/diverse/lisens">CC BY 4.0</a></li>
+      <li><a href="https://www.ssb.no/kalkulatorer/husleiekalkulator">SSB: Husleiekalkulator</a></li>
+      <li><a href="https://www.husbanken.no/husleie/husleie-og-andre-kostnader">Husbanken: Husleie og andre kostnader</a></li>
+      <li><a href="https://www.husbanken.no/husleie/konfliktlosing/send-inn-klage/">Husleietvistutvalget: Send inn klage (gebyr for leietaker 269 kr)</a></li>
+    </ul>
+    <p class="ikke-rad"><strong>Ikke juridisk rådgivning.</strong> Verktøyet gir en oversikt over reglene og kan ta feil i din sak. Les <a href="https://lovdata.no/lov/1999-03-26-17/§4-2">lovteksten</a>, og få hjelp fra en leieboerforening eller en advokat hvis det står mye på spill.</p>
+  </section>
+</main>
+
+<div id="utskrift" class="utskrift" aria-hidden="true"></div>
+
+<footer>
+  <p>Et gratis verktøy fra <a href="https://boligstats.no">BoligStats</a> · <a href="https://github.com/glumbis/BoligStats-Opensource/tree/main/tools/husleieokning-lovlig-sjekk">Kildekode (MIT)</a></p>
+</footer>
+</body>
+</html>

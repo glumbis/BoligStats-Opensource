@@ -1,0 +1,136 @@
+:root {
+  --bg: #fbfaf7;
+  --flate: #ffffff;
+  --tekst: #1c1b19;
+  --dempet: #55524c;
+  --kant: #d6d2c8;
+  --aksent: #8a3a12;
+  --aksent-tekst: #ffffff;
+  --boks: #fff3e3;
+  --feil: #a01818;
+  --fokus: #1a5fb4;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161514;
+    --flate: #1f1e1c;
+    --tekst: #eeebe4;
+    --dempet: #b8b3a8;
+    --kant: #45423d;
+    --aksent: #f0a36f;
+    --aksent-tekst: #1a1208;
+    --boks: #2c2218;
+    --feil: #ff8a80;
+    --fokus: #8ab4ff;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tekst);
+  font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+main, footer { max-width: 44rem; margin: 0 auto; padding: 1.25rem 1rem; }
+
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+h2 { font-size: 1.3rem; margin: 2rem 0 0.75rem; }
+
+a { color: var(--aksent); text-underline-offset: 0.15em; }
+
+.ingress { font-size: 1.125rem; }
+.merk, .hjelp, .valgfritt { color: var(--dempet); }
+.hjelp { font-size: 0.95rem; margin: 0.25rem 0 0; }
+.valgfritt { font-weight: normal; font-size: 0.95rem; }
+
+form, #resultat {
+  background: var(--flate);
+  border: 1px solid var(--kant);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1.25rem 0;
+}
+
+fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; }
+legend { font-weight: 600; font-size: 1.1rem; margin-bottom: 0.5rem; padding: 0; }
+
+.valg { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.35rem 0; }
+.valg input { margin-top: 0.3rem; width: 1.15rem; height: 1.15rem; flex: none; accent-color: var(--aksent); }
+
+.felt { margin: 0 0 1rem; flex: 1 1 14rem; }
+.felt label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.rad { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+
+input[type="text"], input[type="date"], select, textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--kant);
+  border-radius: 6px;
+  padding: 0.55rem 0.65rem;
+}
+textarea { font-size: 0.95rem; line-height: 1.5; resize: vertical; }
+
+details { margin: 0 0 1.25rem; }
+summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; padding: 0.25rem 0; }
+details[open] summary { margin-bottom: 0.5rem; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--aksent);
+  background: transparent;
+  color: var(--aksent);
+}
+button.hoved { background: var(--aksent); color: var(--aksent-tekst); font-weight: 600; width: 100%; }
+.knapper { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+
+:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
+#resultat:focus { outline: none; }
+
+#resultat h2 { margin-top: 0; }
+h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+.tall { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.75rem 0; }
+.tall div { flex: 1 1 12rem; background: var(--boks); border-left: 4px solid var(--aksent); border-radius: 6px; padding: 0.6rem 0.9rem; }
+.tall dt { color: var(--dempet); font-size: 0.95rem; }
+.tall dd { margin: 0; font-size: 1.4rem; font-weight: 700; }
+#resultat li { margin-bottom: 0.4rem; }
+.overskrift { font-size: 1.125rem; font-weight: 600; }
+.feil { color: var(--feil); font-weight: 600; }
+.feil:empty { display: none; }
+.melding { min-height: 1.5em; font-weight: 600; }
+
+.kildeliste li { margin-bottom: 0.35rem; }
+.ikke-rad { border-top: 1px solid var(--kant); padding-top: 1rem; }
+
+footer { color: var(--dempet); font-size: 0.95rem; border-top: 1px solid var(--kant); }
+
+.skjult {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+
+@media (min-width: 40rem) {
+  main, footer { padding: 2rem 1.5rem; }
+  h1 { font-size: 2.3rem; }
+  form, #resultat { padding: 1.5rem; }
+  button.hoved { width: auto; }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  form, footer, .knapper, .melding, .merk, section[aria-labelledby="slik"] { display: none; }
+  #resultat { border: 0; padding: 0; }
+  .tall div { background: none; border-left-color: #000; }
+  a { color: #000; }
+  .kildeliste a::after { content: " (" attr(href) ")"; font-size: 0.85em; word-break: break-all; }
+}

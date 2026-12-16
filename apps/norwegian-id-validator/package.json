@@ -1,0 +1,39 @@
+{
+  "name": "norwegian-id-validator",
+  "version": "0.1.0",
+  "description": "Validate Norwegian fødselsnummer, d-nummer (with the 2032 control rule), organisasjonsnummer, MVA number, kontonummer and KID, and explain why a number fails.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "norsk-id": "dist/src/cli.js",
+    "norwegian-id-validator": "dist/src/cli.js"
+  },
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "files": [
+    "dist/src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "test": "tsc && node --test dist/test/"
+  },
+  "keywords": [
+    "fodselsnummer",
+    "fødselsnummer",
+    "d-nummer",
+    "organisasjonsnummer",
+    "kontonummer",
+    "kid",
+    "validation",
+    "norway"
+  ],
+  "homepage": "https://boligstats.no",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,19 @@
+# Kilde: SSB tabell 11504, Omsetning av boliger i borettslag i fritt salg, 2025K1-2025K4 summert. Hentet 2026-12-16 fra https://www.ssb.no/statbank/table/11504
+# Lisens: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), Statistisk sentralbyraa (SSB). Beregninger: BoligStats.
+region,omsetninger_2025,snitt_kjopesum_1000kr,snitt_fellesgjeld_1000kr,fellesgjeld_andel_av_totalpris_prosent
+Hele landet,35647,3472,438,11.2
+Østfold,1973,2345,385,14.1
+Akershus,3062,3460,480,12.2
+Oslo,11970,4977,400,7.4
+Innlandet,1371,2261,395,14.9
+Buskerud,1482,2621,373,12.5
+Vestfold,1598,2456,554,18.4
+Telemark,1251,1878,544,22.4
+Agder,993,2395,424,15.0
+Rogaland,2142,2927,511,14.9
+Vestland,3681,3174,376,10.6
+Møre og Romsdal,762,1979,387,16.4
+Trøndelag,3123,2655,426,13.8
+Nordland,1108,2331,606,20.6
+Troms,879,2791,727,20.7
+Finnmark,252,2187,369,14.4

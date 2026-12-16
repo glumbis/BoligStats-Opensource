@@ -1,0 +1,16 @@
+# Kilder: Norges Bank, styringsrenten ved utgangen av måneden (https://www.norges-bank.no/tema/pengepolitikk/Styringsrenten/Styringsrenten-Oversikt-over-rentemoter-og-endringer-i-styringsrenten-/); SSB tabell 10748, rente på nye nedbetalingslån med pant i bolig, husholdninger, flytende rente (https://www.ssb.no/statbank/table/10748). Hentet 2026-12-16.
+# Lisens: Norges Bank-tallene kan kopieres med Norges Bank oppgitt som kilde og uten endringer i innholdet (https://www.norges-bank.no/Opphavsrett/). SSB-tallene: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), Statistisk sentralbyraa (SSB), se https://www.ssb.no/diverse/lisens.
+maned,styringsrente_prosent,rente_nye_boliglan_flytende_prosent
+2019-12,1.5,3.01
+2020-12,0,1.76
+2021-12,0.5,1.91
+2022-06,1.25,2.38
+2022-12,2.75,3.99
+2023-06,3.75,4.7
+2023-12,4.5,5.57
+2024-06,4.5,5.74
+2024-12,4.5,5.68
+2025-06,4.25,5.57
+2025-12,4,5.07
+2026-06,4.25,5.22
+2026-10,4.5,5.39

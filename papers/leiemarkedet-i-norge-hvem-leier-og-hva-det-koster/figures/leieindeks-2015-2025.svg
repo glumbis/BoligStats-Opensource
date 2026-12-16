@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="Arial, Helvetica, sans-serif" font-size="12" role="img" aria-labelledby="t d">
+<title id="t">Predikert husleie for en toroms på 50 kvm, indeks 2015 = 100, utvalgte prissoner, mot KPI</title>
+<desc id="d">Linjediagram 2015 til 2025. Predikert leie steg mest i Tromsø og Oslo, minst i Stavanger. KPI totalindeks steg 37,7 prosent og KPI betalt husleie 26,4 prosent. Kilde: SSB tabell 09897 og 03014.</desc>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="60" y="24" font-size="15" font-weight="bold">Husleie for en standard toroms (50 kvm), indeks 2015 = 100</text>
+<line x1="60" y1="460.0" x2="530" y2="460.0" stroke="#e5e5e5"/>
+<text x="52" y="464.0" text-anchor="end" fill="#444">90</text>
+<line x1="60" y1="408.8" x2="530" y2="408.8" stroke="#e5e5e5"/>
+<text x="52" y="412.8" text-anchor="end" fill="#444">100</text>
+<line x1="60" y1="357.5" x2="530" y2="357.5" stroke="#e5e5e5"/>
+<text x="52" y="361.5" text-anchor="end" fill="#444">110</text>
+<line x1="60" y1="306.2" x2="530" y2="306.2" stroke="#e5e5e5"/>
+<text x="52" y="310.2" text-anchor="end" fill="#444">120</text>
+<line x1="60" y1="255.0" x2="530" y2="255.0" stroke="#e5e5e5"/>
+<text x="52" y="259.0" text-anchor="end" fill="#444">130</text>
+<line x1="60" y1="203.8" x2="530" y2="203.8" stroke="#e5e5e5"/>
+<text x="52" y="207.8" text-anchor="end" fill="#444">140</text>
+<line x1="60" y1="152.5" x2="530" y2="152.5" stroke="#e5e5e5"/>
+<text x="52" y="156.5" text-anchor="end" fill="#444">150</text>
+<line x1="60" y1="101.2" x2="530" y2="101.2" stroke="#e5e5e5"/>
+<text x="52" y="105.2" text-anchor="end" fill="#444">160</text>
+<line x1="60" y1="50.0" x2="530" y2="50.0" stroke="#e5e5e5"/>
+<text x="52" y="54.0" text-anchor="end" fill="#444">170</text>
+<text x="60.0" y="478" text-anchor="middle" fill="#444">2015</text>
+<text x="107.0" y="478" text-anchor="middle" fill="#444">2016</text>
+<text x="154.0" y="478" text-anchor="middle" fill="#444">2017</text>
+<text x="201.0" y="478" text-anchor="middle" fill="#444">2018</text>
+<text x="248.0" y="478" text-anchor="middle" fill="#444">2019</text>
+<text x="295.0" y="478" text-anchor="middle" fill="#444">2020</text>
+<text x="342.0" y="478" text-anchor="middle" fill="#444">2021</text>
+<text x="389.0" y="478" text-anchor="middle" fill="#444">2022</text>
+<text x="436.0" y="478" text-anchor="middle" fill="#444">2023</text>
+<text x="483.0" y="478" text-anchor="middle" fill="#444">2024</text>
+<text x="530.0" y="478" text-anchor="middle" fill="#444">2025</text>
+<line x1="60" y1="460" x2="530" y2="460" stroke="#888"/>
+<polyline points="60.0,408.8 107.0,380.9 154.0,353.0 201.0,325.2 248.0,314.0 295.0,302.9 342.0,297.3 389.0,269.5 436.0,224.9 483.0,180.4 530.0,113.5" fill="none" stroke="#b5462b" stroke-width="2.2"/>
+<polyline points="60.0,408.8 107.0,399.4 154.0,385.5 201.0,366.8 248.0,352.8 295.0,334.2 342.0,329.5 389.0,306.2 436.0,250.3 483.0,185.1 530.0,143.2" fill="none" stroke="#e07b39" stroke-width="2.2"/>
+<polyline points="60.0,408.8 107.0,384.1 154.0,359.4 201.0,322.3 248.0,291.4 295.0,279.1 342.0,272.9 389.0,260.6 436.0,217.3 483.0,143.2 530.0,93.8" fill="none" stroke="#2a6f97" stroke-width="2.2"/>
+<polyline points="60.0,408.8 107.0,398.0 154.0,387.2 201.0,371.0 248.0,365.6 295.0,354.8 342.0,354.8 389.0,349.4 436.0,300.9 483.0,241.5 530.0,203.8" fill="none" stroke="#5b8e3e" stroke-width="2.2"/>
+<polyline points="60.0,408.8 107.0,450.6 154.0,482.0 201.0,487.2 248.0,476.7 295.0,455.8 342.0,455.8 389.0,440.1 436.0,393.1 483.0,340.8 530.0,283.2" fill="none" stroke="#7a5195" stroke-width="2.2"/>
+<polyline points="60.0,408.8 107.0,426.7 154.0,417.7 201.0,381.8 248.0,363.8 295.0,381.8 342.0,390.8 389.0,363.8 436.0,318.8 483.0,255.9 530.0,210.9" fill="none" stroke="#555555" stroke-width="2.2"/>
+<polyline points="60.0,408.8 107.0,390.3 154.0,380.6 201.0,365.7 248.0,353.4 295.0,346.2 342.0,326.2 389.0,291.9 436.0,257.1 483.0,236.6 530.0,215.5" fill="none" stroke="#000000" stroke-width="2.2" stroke-dasharray="5 4"/>
+<polyline points="60.0,408.8 107.0,399.0 154.0,388.8 201.0,379.5 248.0,370.3 295.0,362.6 342.0,355.4 389.0,344.2 436.0,322.1 483.0,296.0 530.0,273.4" fill="none" stroke="#999999" stroke-width="2.2" stroke-dasharray="5 4"/>
+<text x="538" y="97.8" fill="#2a6f97">Tromsø: 161</text>
+<text x="538" y="117.5" fill="#b5462b">Oslo: Søndre Nordstrand, Grorud, Stovner, Alna: 158</text>
+<text x="538" y="147.2" fill="#e07b39">Oslo: Sentrum, Frogner, Ullern, St. Hanshaugen: 152</text>
+<text x="538" y="207.8" fill="#5b8e3e">Bergen: Bergenhus: 140</text>
+<text x="538" y="221.8" fill="#555555">Tettsteder 200-1 999 innbyggere: 139</text>
+<text x="538" y="235.8" fill="#000000">KPI, totalindeks: 138</text>
+<text x="538" y="277.4" fill="#999999">KPI, betalt husleie: 126</text>
+<text x="538" y="291.4" fill="#7a5195">Stavanger: 124</text>
+<text x="60" y="506" fill="#555" font-size="11">Kilde: SSB, tabell 09897 (predikert leie) og 03014 (KPI). Indeks beregnet av BoligStats. Stiplet = KPI.</text>
+</svg>

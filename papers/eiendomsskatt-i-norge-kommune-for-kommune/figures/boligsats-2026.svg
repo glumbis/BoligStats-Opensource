@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12">
+<title id="t">Skattesats for bolig i 2026, antall kommuner</title>
+<desc id="d">Søyler: hvor mange av de 249 kommunene med eiendomsskatt på bolig som har hver sats i promille i 2026. Kilde: SSB tabell 14674.</desc>
+<rect width="760" height="380" fill="#fff"/>
+<text x="50" y="24" font-size="16" font-weight="600">Satsen på bolig i 2026: nesten halvparten ligger på taket</text>
+<text x="50" y="42" fill="#666">Antall kommuner etter sats for bolig (promille), 249 kommuner. Lovens tak er 4 promille. Kilde: SSB, tabell 14674.</text>
+<line x1="50" x2="740" y1="330" y2="330" stroke="#ddd"/><text x="42" y="334" text-anchor="end" fill="#666">0</text>
+<line x1="50" x2="740" y1="278.0769230769231" y2="278.0769230769231" stroke="#ddd"/><text x="42" y="282.0769230769231" text-anchor="end" fill="#666">25</text>
+<line x1="50" x2="740" y1="226.15384615384616" y2="226.15384615384616" stroke="#ddd"/><text x="42" y="230.15384615384616" text-anchor="end" fill="#666">50</text>
+<line x1="50" x2="740" y1="174.23076923076923" y2="174.23076923076923" stroke="#ddd"/><text x="42" y="178.23076923076923" text-anchor="end" fill="#666">75</text>
+<line x1="50" x2="740" y1="122.30769230769229" y2="122.30769230769229" stroke="#ddd"/><text x="42" y="126.30769230769229" text-anchor="end" fill="#666">100</text>
+<line x1="50" x2="740" y1="70.38461538461537" y2="70.38461538461537" stroke="#ddd"/><text x="42" y="74.38461538461537" text-anchor="end" fill="#666">125</text>
+<rect x="58.0" y="311.3" width="82.6" height="18.7" fill="#2f6f8f"/><text x="99.3" y="305.3076923076923" text-anchor="middle" font-weight="600">9</text><text x="99.3" y="348" text-anchor="middle" fill="#666">1,0–1,49</text>
+<rect x="156.6" y="303.0" width="82.6" height="27.0" fill="#2f6f8f"/><text x="197.9" y="297" text-anchor="middle" font-weight="600">13</text><text x="197.9" y="348" text-anchor="middle" fill="#666">1,5–1,99</text>
+<rect x="255.1" y="261.5" width="82.6" height="68.5" fill="#2f6f8f"/><text x="296.4" y="255.46153846153845" text-anchor="middle" font-weight="600">33</text><text x="296.4" y="348" text-anchor="middle" fill="#666">2,0–2,49</text>
+<rect x="353.7" y="298.8" width="82.6" height="31.2" fill="#2f6f8f"/><text x="395.0" y="292.8461538461538" text-anchor="middle" font-weight="600">15</text><text x="395.0" y="348" text-anchor="middle" fill="#666">2,5–2,99</text>
+<rect x="452.3" y="249.0" width="82.6" height="81.0" fill="#2f6f8f"/><text x="493.6" y="243" text-anchor="middle" font-weight="600">39</text><text x="493.6" y="348" text-anchor="middle" fill="#666">3,0–3,49</text>
+<rect x="550.9" y="292.6" width="82.6" height="37.4" fill="#2f6f8f"/><text x="592.1" y="286.61538461538464" text-anchor="middle" font-weight="600">18</text><text x="592.1" y="348" text-anchor="middle" fill="#666">3,5–3,99</text>
+<rect x="649.4" y="76.6" width="82.6" height="253.4" fill="#d98c3a"/><text x="690.7" y="70.61538461538461" text-anchor="middle" font-weight="600">122</text><text x="690.7" y="348" text-anchor="middle" fill="#666">4,0</text>
+<text x="380" y="372" text-anchor="middle" fill="#666">Sats for bolig, promille</text>
+</svg>

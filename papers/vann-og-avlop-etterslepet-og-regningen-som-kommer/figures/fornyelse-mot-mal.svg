@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="t2 d2" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="t2">Årlig fornyelse av ledningsnettet mot nasjonalt mål</title>
+<desc id="d2">Liggende stolpediagram. Vannledninger: 0,57 prosent fornyet per år (snitt for 2023-2025) mot målet 1,2 prosent innen 2033. Spillvannsledninger: 0,67 prosent i 2024 mot målet 1 prosent innen 2033. Kilder: SSB og Nasjonale mål for vann og helse (2024).</desc>
+<rect width="720" height="300" fill="#ffffff"/>
+<text x="20" y="26" font-size="16" font-weight="600" fill="#1a1a1a">Andel av ledningsnettet som fornyes per år (prosent)</text>
+<text x="20" y="45" font-size="12" fill="#555">Faktisk fornyelse mot nasjonalt mål for 2033</text>
+<line x1="190.0" x2="190.0" y1="65" y2="235" stroke="#e3e3e3"/><text x="190.0" y="252" font-size="11" text-anchor="middle" fill="#555">0</text>
+<line x1="257.1" x2="257.1" y1="65" y2="235" stroke="#e3e3e3"/><text x="257.1" y="252" font-size="11" text-anchor="middle" fill="#555">0,2</text>
+<line x1="324.3" x2="324.3" y1="65" y2="235" stroke="#e3e3e3"/><text x="324.3" y="252" font-size="11" text-anchor="middle" fill="#555">0,4</text>
+<line x1="391.4" x2="391.4" y1="65" y2="235" stroke="#e3e3e3"/><text x="391.4" y="252" font-size="11" text-anchor="middle" fill="#555">0,6</text>
+<line x1="458.6" x2="458.6" y1="65" y2="235" stroke="#e3e3e3"/><text x="458.6" y="252" font-size="11" text-anchor="middle" fill="#555">0,8</text>
+<line x1="525.7" x2="525.7" y1="65" y2="235" stroke="#e3e3e3"/><text x="525.7" y="252" font-size="11" text-anchor="middle" fill="#555">1,0</text>
+<line x1="592.9" x2="592.9" y1="65" y2="235" stroke="#e3e3e3"/><text x="592.9" y="252" font-size="11" text-anchor="middle" fill="#555">1,2</text>
+<line x1="660.0" x2="660.0" y1="65" y2="235" stroke="#e3e3e3"/><text x="660.0" y="252" font-size="11" text-anchor="middle" fill="#555">1,4</text>
+<text x="180" y="91" font-size="12" text-anchor="end" fill="#1a1a1a">Vannledninger</text>
+<rect x="190" y="75" width="191.4" height="22" fill="#1b5e8a"/><text x="387.4" y="91" font-size="12" fill="#1a1a1a">0,57 (2025 (snitt 2023-2025))</text>
+<rect x="190" y="101" width="402.9" height="22" fill="#c2571a"/><text x="598.9" y="117" font-size="12" fill="#1a1a1a">1,2 (mål 2033)</text>
+<text x="180" y="171" font-size="12" text-anchor="end" fill="#1a1a1a">Spillvannsledninger</text>
+<rect x="190" y="155" width="224.9" height="22" fill="#1b5e8a"/><text x="420.9" y="171" font-size="12" fill="#1a1a1a">0,67 (2024)</text>
+<rect x="190" y="181" width="335.7" height="22" fill="#c2571a"/><text x="531.7" y="197" font-size="12" fill="#1a1a1a">1,0 (mål 2033)</text>
+<rect x="20" y="262" width="12" height="12" fill="#1b5e8a"/><text x="38" y="272" font-size="12" fill="#1a1a1a">Faktisk</text><rect x="100" y="262" width="12" height="12" fill="#c2571a"/><text x="118" y="272" font-size="12" fill="#1a1a1a">Nasjonalt mål</text>
+<text x="20" y="294" font-size="11" fill="#555">Kilder: SSB (KOSTRA), Nasjonale mål for vann og helse (2024), mål M9 og M22. Figur: BoligStats, CC BY 4.0</text>
+</svg>

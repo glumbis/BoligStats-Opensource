@@ -1,0 +1,11 @@
+# Number of mapped quick clay hazard zones in Norway at different dates, as stated by public sources (accessed 2026-12-16).
+# Around 2000: NOU 2022: 3, chapter 6.4.1 ("totalt 500 km2 fordelt på om lag 1500 soner"), https://www.regjeringen.no/no/dokumenter/nou-2022-3/id2905694/?ch=7
+# November 2021: NOU 2022: 3, chapter 3.7.1, table 3.1, https://www.regjeringen.no/no/dokumenter/nou-2022-3/id2905694/?ch=4
+# June 2023: Meld. St. 27 (2023-2024), chapter 5.4.4 ("Per juni 2023 var det definert 2625 kvikkleiresoner i til saman 112 kommunar"), https://regjeringen.no/contentassets/7a6bf454917444a18225bd8cdebfbff3/nn-no/pdfs/stm202320240027000dddpdfs.pdf
+# Residents: NOU 2022: 3 table 3.1 (November 2021); Meld. St. 27 (2023-2024) table 2.3, which section 2.5 of the same report says uses SSB population figures for 2023 linked to addresses (report dated 31 May 2024). Blank = not given by the source.
+# Licence: NOU 2022: 3 and Meld. St. 27 are free of copyright under the Norwegian Copyright Act (åndsverkloven) § 14, https://lovdata.no/lov/2018-06-15-40/§14 . Credit the sources named above (the zone data are NVE's; the 2023 residents are SSB data, which SSB publishes under CC BY 4.0).
+date,zones,residents_in_zones,note
+2000,1500,,"approximate; zones covered about 500 km2"
+2021-11,2375,111140,
+2023-06,2625,,"in 112 municipalities"
+2023,,121499,"Meld. St. 27 table 2.3, SSB population 2023; the text of the same report says about 2700 zones"

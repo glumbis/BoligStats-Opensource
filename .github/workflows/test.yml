@@ -1,0 +1,47 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test every tool's logic
+        run: node --test tools/
+
+  apps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install and test every Node app
+        run: |
+          for dir in apps/*/; do
+            if [ -f "$dir/package.json" ]; then
+              echo "::group::$dir"
+              (cd "$dir" && npm ci && npm test)
+              echo "::endgroup::"
+            fi
+          done
+
+  indexes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The index pages match the pieces
+        run: node scripts/indexes.mjs --check

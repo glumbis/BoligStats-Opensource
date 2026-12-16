@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forsinket eller innstilt fly? Regn ut kompensasjonen og lag kravbrev | Gratis kalkulator</title>
+  <meta name="description" content="Gratis kalkulator for forsinket, innstilt eller overbooket fly: se om du har krav på 250, 400 eller 600 euro etter EU-forordning 261/2004, og få et ferdig kravbrev.">
+  <meta property="og:title" content="Forsinket eller innstilt fly? Se hva du har krav på">
+  <meta property="og:description" content="Regn ut flykompensasjonen etter EU-reglene (250, 400 eller 600 euro) og lag kravbrevet selv. Gratis, uten innlogging, og ingenting sendes fra nettleseren.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Forsinket fly – kompensasjonskalkulator og kravbrev",
+    "description": "Regner ut standardkompensasjon ved forsinket, innstilt eller overbooket fly etter forordning (EF) nr. 261/2004 og lager et kravbrev på norsk eller engelsk.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Alle med nettleser",
+    "inLanguage": "nb",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+    "license": "https://opensource.org/licenses/MIT",
+    "publisher": { "@type": "Organization", "name": "BoligStats", "url": "https://boligstats.no" }
+  }
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Forsinket eller innstilt fly? Se hva du har krav på</h1>
+  <p class="lead">Fyll inn reisen, så regner verktøyet ut om du kan kreve 250, 400 eller 600 euro etter EU-reglene,
+    og lager et kravbrev du sender selv. Alt skjer i nettleseren din: ingenting du skriver, sendes noe sted.</p>
+  <p class="note">Dette er et anslag ut fra reglene, ikke en avgjørelse. Om årsaken var en «ekstraordinær
+    omstendighet», er det flyselskapet, Transportklagenemnda eller en domstol som avgjør.</p>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>Hva skjedde?</legend>
+      <div class="choices">
+        <label><input type="radio" name="type" value="forsinket" checked> Flyet kom for sent fram</label>
+        <label><input type="radio" name="type" value="innstilt"> Flyet ble innstilt (kansellert)</label>
+        <label><input type="radio" name="type" value="nektet"> Jeg ble nektet å gå om bord (overbooking)</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Reisen</legend>
+      <p class="hint" id="route-hint">Har du byttet fly underveis på samme bestilling? Velg den første flyplassen og det
+        endelige bestemmelsesstedet.</p>
+      <div class="field">
+        <label for="from">Fra flyplass</label>
+        <input id="from" list="from-list" autocomplete="off" placeholder="Skriv by eller kode, for eksempel OSL"
+               aria-describedby="route-hint">
+        <datalist id="from-list"></datalist>
+      </div>
+      <div class="field">
+        <label for="to">Til (endelig bestemmelsessted)</label>
+        <input id="to" list="to-list" autocomplete="off" placeholder="For eksempel Bergen eller BGO"
+               aria-describedby="route-hint">
+        <datalist id="to-list"></datalist>
+      </div>
+      <details>
+        <summary>Finner du ikke flyplassen? Skriv inn avstanden</summary>
+        <div class="field">
+          <label for="km">Avstand i km (storsirkel)</label>
+          <input id="km" type="number" inputmode="numeric" min="1" max="20100" step="1">
+          <p class="hint">Brukes bare når en av flyplassene mangler.</p>
+        </div>
+      </details>
+      <div class="field">
+        <label for="carrier">Har flyselskapet som fløy flyet, lisens i et EU- eller EØS-land?</label>
+        <select id="carrier" aria-describedby="carrier-hint">
+          <option value="">Vet ikke</option>
+          <option value="ja">Ja (for eksempel et norsk, svensk eller dansk selskap)</option>
+          <option value="nei">Nei</option>
+        </select>
+        <p class="hint" id="carrier-hint">Betyr bare noe når reisen starter utenfor EU/EØS.</p>
+      </div>
+      <div class="field">
+        <label for="passengers">Antall passasjerer på bestillingen</label>
+        <input id="passengers" type="number" inputmode="numeric" min="1" max="99" step="1" value="1">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tider (lokal tid)</legend>
+      <div class="field">
+        <label for="sdep">Planlagt avgang</label>
+        <input id="sdep" type="datetime-local">
+      </div>
+      <div class="field">
+        <label for="sarr">Planlagt ankomst</label>
+        <input id="sarr" type="datetime-local">
+      </div>
+      <div class="field" data-for="innstilt">
+        <label for="informed">Dagen du fikk vite at flyet var innstilt</label>
+        <input id="informed" type="date">
+      </div>
+      <div class="field" data-for="innstilt nektet">
+        <label for="ndep">Avgang med nytt fly, hvis du ble omrutet</label>
+        <input id="ndep" type="datetime-local" aria-describedby="ndep-hint">
+        <p class="hint" id="ndep-hint">La stå tom hvis du fikk pengene tilbake i stedet.</p>
+      </div>
+      <div class="field">
+        <label for="aarr" id="aarr-label">Faktisk ankomst</label>
+        <input id="aarr" type="datetime-local" aria-describedby="aarr-hint">
+        <p class="hint" id="aarr-hint">Tiden da en dør på flyet ble åpnet ved det endelige bestemmelsesstedet.</p>
+      </div>
+    </fieldset>
+
+    <fieldset data-for="forsinket innstilt">
+      <legend>Årsak</legend>
+      <div class="field">
+        <label for="cause">Hva sa flyselskapet var grunnen?</label>
+        <select id="cause"></select>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="primary">Regn ut</button>
+  </form>
+
+  <section id="result" aria-live="polite" aria-atomic="true" tabindex="-1"></section>
+
+  <section id="letter-section" hidden aria-labelledby="letter-h">
+    <h2 id="letter-h">Kravbrevet</h2>
+    <p>Fyll inn det du vil ha med. Brevet oppdateres mens du skriver. Felt i [klammer] fyller du ut selv før du sender.
+      Send det skriftlig til flyselskapet, gjerne via skjemaet på nettsidene deres, og ta vare på kvitteringen.</p>
+    <div class="grid">
+      <div class="field"><label for="d-name">Navnet ditt</label><input id="d-name" autocomplete="name"></div>
+      <div class="field"><label for="d-airline">Flyselskap</label><input id="d-airline"></div>
+      <div class="field"><label for="d-flight">Flightnummer</label><input id="d-flight" placeholder="For eksempel XY123"></div>
+      <div class="field"><label for="d-booking">Bookingreferanse</label><input id="d-booking"></div>
+      <div class="field">
+        <label for="d-lang">Språk</label>
+        <select id="d-lang"><option value="nb">Norsk</option><option value="en">Engelsk</option></select>
+      </div>
+    </div>
+    <label for="letter" class="visually-hidden">Kravbrevet som tekst</label>
+    <textarea id="letter" readonly rows="18"></textarea>
+    <div class="buttons">
+      <button type="button" id="copy">Kopier tekst</button>
+      <button type="button" id="print">Skriv ut</button>
+      <button type="button" id="ics">Påminnelse om fire uker (.ics)</button>
+    </div>
+    <p id="copy-status" class="hint" role="status"></p>
+    <p class="hint">Påminnelsen er en kalenderfil som lages i nettleseren. Den minner deg på å klage videre hvis
+      flyselskapet ikke har svart. Verktøyet lagrer ingenting.</p>
+  </section>
+
+  <section aria-labelledby="sources-h">
+    <h2 id="sources-h">Forutsetninger og kilder</h2>
+    <ul class="sources">
+      <li>Reglene står i <a href="https://eur-lex.europa.eu/eli/reg/2004/261/oj">forordning (EF) nr. 261/2004</a>, som
+        gjelder i Norge, også på Svalbard, gjennom
+        <a href="https://lovdata.no/dokument/SF/forskrift/2005-02-17-141">forskrift 17. februar 2005 nr. 141 om
+        flypassasjerers rettigheter</a>. Beløpene står i artikkel 7: 250 euro opp til 1500 km, 400 euro over 1500 km
+        innenfor EU/EØS og for andre reiser mellom 1500 og 3500 km, og 600 euro for resten.</li>
+      <li>Forsinkelse på 3 timer eller mer ved ankomst gir rett på samme kompensasjon som innstilling:
+        <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62007CJ0402">EU-domstolen, sak C-402/07
+        (2009)</a>. Ankomsttiden er når minst én dør på flyet åpnes:
+        <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62013CJ0452">sak C-452/13 Germanwings
+        (2014)</a>.</li>
+      <li>Ekstraordinære omstendigheter: artikkel 5 nr. 3 og fortalen punkt 14 og 15 i forordningen. Tekniske feil er i
+        utgangspunktet ikke det (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62007CJ0549">sak
+        C-549/07</a>), heller ikke streik blant selskapets egne ansatte
+        (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62020CJ0028">sak C-28/20</a>). En fugl
+        som treffer flyet, er det (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62015CJ0315">sak
+        C-315/15</a>).</li>
+      <li>Hvor reglene gjelder: ved avreise fra EU, Island, Norge eller Sveits, og ved reise inn dit med et europeisk
+        flyselskap (<a href="https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm">Your
+        Europe, EU</a>). Kanariøyene, Azorene, Madeira og de franske regionene utenfor Europa er med, Færøyene ikke.</li>
+      <li>Fristen for å kreve pengene er 3 år, etter <a href="https://lovdata.no/dokument/NL/lov/1979-05-18-18">foreldelsesloven
+        § 2 og § 29</a>. EU-domstolen har sagt at fristen følger nasjonal rett
+        (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62011CJ0139">sak C-139/11</a>).</li>
+      <li>Klage til <a href="https://www.luftfartstilsynet.no/passasjer/passasjerrettigheter/klage-til-transportklagenemnda-fly/">Transportklagenemnda</a>
+        etter <a href="https://lovdata.no/dokument/SF/forskrift/2012-01-20-84">transportklagenemndforskriften § 5-1 og
+        § 5-2</a>: først skriftlig til flyselskapet, så kan du gå til nemnda hvis du ikke har fått endelig svar innen
+        fire uker (åtte uker hvis selskapet har sagt fra at det tar lengre tid), og senest ett år etter klagen til
+        selskapet. Nemnda finansieres av gebyrer fra flyselskapene (§ 8-2).</li>
+      <li>Avstanden er storsirkelavstand mellom flyplassene (artikkel 7 nr. 4), regnet på en kule med radius 6371 km.
+        Flyplassene kommer fra <a href="https://ourairports.com/data/">OurAirports</a> (fritt tilgjengelig, uten garanti),
+        hentet 16. desember 2026. Svært nær grensene 1500 og 3500 km kan et par kilometer avgjøre: sjekk da avstanden selv.</li>
+      <li>Tidene leses som lokal tid på samme sted. Skifter klokka til eller fra sommertid mens du venter, kan forsinkelsen
+        bli en time feil. Fristen flyttes forbi lørdag og søndag, men ikke forbi helligdager.</li>
+      <li>Nye regler: EU ble enige om endringer i juni 2026. Ifølge
+        <a href="https://transport.ec.europa.eu/news-events/news/commission-welcomes-landmark-agreement-revised-air-passenger-rights-2026-06-15_en">EU-kommisjonen</a>
+        beholdes grensen på 3 timer og beløpene 250, 400 og 600 euro, og reglene gjelder 12 måneder etter at de er
+        kunngjort i EUs tidende. <a href="https://www.eeas.europa.eu/delegations/norway/enighet-i-eu-om-nye-flypassasjerrettigheter_nb">EUs
+        delegasjon til Norge</a> skriver at de også gjelder reiser til og fra Norge. Verktøyet bruker reglene som gjaldt
+        da de ble sjekket.</li>
+    </ul>
+    <p>Reglene ble sist sjekket 16. desember 2026.</p>
+    <p class="note"><strong>Ikke juridisk rådgivning.</strong> Verktøyet forklarer reglene, men kan ikke avgjøre saken din.
+      Les reglene hos <a href="https://www.luftfartstilsynet.no/passasjer/passasjerrettigheter/">Luftfartstilsynet</a>.</p>
+  </section>
+</main>
+<footer>
+  Et gratis verktøy fra <a href="https://boligstats.no">BoligStats</a> ·
+  <a href="https://github.com/glumbis/BoligStats-Opensource/tree/main/tools/forsinket-fly-kompensasjon-kalkulator">Kildekode (MIT)</a>
+</footer>
+</body>
+</html>

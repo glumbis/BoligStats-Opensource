@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-labelledby="t1 d1" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="t1">Gjennomsnittlig andel fellesgjeld per omsatt borettslagsbolig, 2017-2025</title>
+<desc id="d1">Linjediagram. Hele landet steg fra 330 000 kroner i 2017 til 438 000 kroner i 2025. Oslo steg fra 265 000 til 400 000 kroner. Kilde: SSB tabell 11504.</desc>
+<rect width="720" height="400" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="600" fill="#1a1a1a">Andel fellesgjeld per omsatt borettslagsbolig (1000 kr)</text>
+<text x="70" y="45" font-size="12" fill="#555">Gjennomsnitt per år, boliger i borettslag i fritt salg</text>
+<line x1="70" x2="570" y1="350.0" y2="350.0" stroke="#e3e3e3"/>
+<text x="62" y="354.0" font-size="11" text-anchor="end" fill="#555">0</text>
+<line x1="70" x2="570" y1="292.0" y2="292.0" stroke="#e3e3e3"/>
+<text x="62" y="296.0" font-size="11" text-anchor="end" fill="#555">100</text>
+<line x1="70" x2="570" y1="234.0" y2="234.0" stroke="#e3e3e3"/>
+<text x="62" y="238.0" font-size="11" text-anchor="end" fill="#555">200</text>
+<line x1="70" x2="570" y1="176.0" y2="176.0" stroke="#e3e3e3"/>
+<text x="62" y="180.0" font-size="11" text-anchor="end" fill="#555">300</text>
+<line x1="70" x2="570" y1="118.0" y2="118.0" stroke="#e3e3e3"/>
+<text x="62" y="122.0" font-size="11" text-anchor="end" fill="#555">400</text>
+<line x1="70" x2="570" y1="60.0" y2="60.0" stroke="#e3e3e3"/>
+<text x="62" y="64.0" font-size="11" text-anchor="end" fill="#555">500</text>
+<text x="70.0" y="368" font-size="11" text-anchor="middle" fill="#555">2017</text>
+<text x="132.5" y="368" font-size="11" text-anchor="middle" fill="#555">2018</text>
+<text x="195.0" y="368" font-size="11" text-anchor="middle" fill="#555">2019</text>
+<text x="257.5" y="368" font-size="11" text-anchor="middle" fill="#555">2020</text>
+<text x="320.0" y="368" font-size="11" text-anchor="middle" fill="#555">2021</text>
+<text x="382.5" y="368" font-size="11" text-anchor="middle" fill="#555">2022</text>
+<text x="445.0" y="368" font-size="11" text-anchor="middle" fill="#555">2023</text>
+<text x="507.5" y="368" font-size="11" text-anchor="middle" fill="#555">2024</text>
+<text x="570.0" y="368" font-size="11" text-anchor="middle" fill="#555">2025</text>
+<polyline points="70.0,158.6 132.5,152.8 195.0,148.2 257.5,144.7 320.0,130.8 382.5,123.2 445.0,113.9 507.5,94.2 570.0,96.0" fill="none" stroke="#1b5e8a" stroke-width="2.5"/>
+<circle cx="70.0" cy="158.6" r="3" fill="#1b5e8a"/>
+<circle cx="132.5" cy="152.8" r="3" fill="#1b5e8a"/>
+<circle cx="195.0" cy="148.2" r="3" fill="#1b5e8a"/>
+<circle cx="257.5" cy="144.7" r="3" fill="#1b5e8a"/>
+<circle cx="320.0" cy="130.8" r="3" fill="#1b5e8a"/>
+<circle cx="382.5" cy="123.2" r="3" fill="#1b5e8a"/>
+<circle cx="445.0" cy="113.9" r="3" fill="#1b5e8a"/>
+<circle cx="507.5" cy="94.2" r="3" fill="#1b5e8a"/>
+<circle cx="570.0" cy="96.0" r="3" fill="#1b5e8a"/>
+<text x="580.0" y="100.0" font-size="12" fill="#1b5e8a" font-weight="600">Hele landet 438</text>
+<text x="64.0" y="150.6" font-size="11" fill="#1b5e8a" text-anchor="start">330</text>
+<polyline points="70.0,196.3 132.5,195.1 195.0,189.3 257.5,183.5 320.0,165.6 382.5,162.1 445.0,142.9 507.5,126.1 570.0,118.0" fill="none" stroke="#c2571a" stroke-width="2.5"/>
+<circle cx="70.0" cy="196.3" r="3" fill="#c2571a"/>
+<circle cx="132.5" cy="195.1" r="3" fill="#c2571a"/>
+<circle cx="195.0" cy="189.3" r="3" fill="#c2571a"/>
+<circle cx="257.5" cy="183.5" r="3" fill="#c2571a"/>
+<circle cx="320.0" cy="165.6" r="3" fill="#c2571a"/>
+<circle cx="382.5" cy="162.1" r="3" fill="#c2571a"/>
+<circle cx="445.0" cy="142.9" r="3" fill="#c2571a"/>
+<circle cx="507.5" cy="126.1" r="3" fill="#c2571a"/>
+<circle cx="570.0" cy="118.0" r="3" fill="#c2571a"/>
+<text x="580.0" y="122.0" font-size="12" fill="#c2571a" font-weight="600">Oslo 400</text>
+<text x="64.0" y="188.3" font-size="11" fill="#c2571a" text-anchor="start">265</text>
+<text x="70" y="390" font-size="11" fill="#555">Kilde: SSB, tabell 11504 (hentet 2026-12-16). Beregning: sum fellesgjeld / antall omsetninger per år.</text>
+</svg>

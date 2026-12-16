@@ -1,0 +1,7 @@
+# Source: NOU 2022: 3 "På trygg grunn", chapter 3.7.1, table 3.1 "Berørte personer, bygg og infrastruktur i kvikkleiresoner per november 2021 fordelt på faregradsklasser" (data from NVE), https://www.regjeringen.no/no/dokumenter/nou-2022-3/id2905694/?ch=4 (accessed 2026-12-16). Employees are counted at company addresses, which may differ from the place of work.
+# Licence: NOU 2022: 3 is free of copyright under the Norwegian Copyright Act (åndsverkloven) § 14, https://lovdata.no/lov/2018-06-15-40/§14 . Credit: NOU 2022: 3, data from NVE.
+hazard_class,zones,residents,employees,children_in_kindergarten,school_pupils,buildings_safety_class_S2,buildings_safety_class_S3
+High,262,9750,9445,242,1842,2496,143
+Medium,1178,45120,57963,1503,7536,11839,855
+Low,935,56270,72847,2543,9181,13808,1046
+All zones,2375,111140,140255,4288,18559,28143,2044

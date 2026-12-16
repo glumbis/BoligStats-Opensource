@@ -1,0 +1,9 @@
+# Kilde: SSB, statistikkbanken tabell 14900 (husholdninger etter eierstatus og inntektsgruppe, hele landet, 2025, prosent som leier). Hentet 2026-12-16. https://www.ssb.no/statbank/table/14900 Lisens: CC BY 4.0 (https://www.ssb.no/diverse/lisens), kilde: Statistisk sentralbyrå.
+gruppe,andel_leier_2025
+"Lavinntekt (EU-skala 60 %)",74.2
+"Laveste inntektskvartil",63.4
+"Andre inntektskvartil",26.4
+"Tredje inntektskvartil",13.4
+"Høyeste inntektskvartil",6.1
+"Bostøttemottakere",82.5
+"Sosialhjelpsmottakere",81.9
