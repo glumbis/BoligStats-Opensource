@@ -5,6 +5,8 @@ copy and build on.
 
 *Gratis verktøy, programmer, fagartikler og historier fra BoligStats. Alt her er fritt til bruk.*
 
+Use the tools and read everything on the website: **https://glumbis.github.io/BoligStats-Opensource/**
+
 | What | Where |
 |---|---|
 | **Tools**: free web tools that run in your browser | [`tools/`](tools/) |
