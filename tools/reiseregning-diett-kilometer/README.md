@@ -73,7 +73,7 @@ Fra roten av repoet:
 ```bash
 python -m http.server 8000
 # åpne http://localhost:8000/tools/reiseregning-diett-kilometer/
-node --test tools/reiseregning-diett-kilometer/
+node --test "tools/reiseregning-diett-kilometer/*.test.mjs"
 ```
 
 Ingen avhengigheter og ingen byggesteg. Når satsene endres (vanligvis fra 1. januar), oppdater tabellene øverst i

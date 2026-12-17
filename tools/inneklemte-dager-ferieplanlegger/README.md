@@ -73,7 +73,7 @@ Ingen byggetrinn og ingen avhengigheter. Fra roten av repoet:
 ```bash
 python -m http.server 8000
 # åpne http://localhost:8000/tools/inneklemte-dager-ferieplanlegger/
-node --test tools/inneklemte-dager-ferieplanlegger/
+node --test "tools/inneklemte-dager-ferieplanlegger/*.test.mjs"
 ```
 
 Filer: `index.html` (siden), `style.css`, `app.js` (kobler siden til logikken), `logic.js` (alle regler og

@@ -89,7 +89,7 @@ python -m http.server 8000
 Testene bruker Nodes innebygde testløper (Node 18 eller nyere):
 
 ```bash
-node --test tools/husleieokning-lovlig-sjekk/
+node --test "tools/husleieokning-lovlig-sjekk/*.test.mjs"
 ```
 
 Filer: `index.html` (siden), `style.css`, `app.js` (kobler siden til logikken), `logic.js` (alle regler, tall og

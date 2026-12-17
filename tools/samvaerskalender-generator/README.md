@@ -81,7 +81,7 @@ Fra roten av repoet:
 python -m http.server
 # åpne http://localhost:8000/tools/samvaerskalender-generator/
 
-node --test tools/samvaerskalender-generator/
+node --test "tools/samvaerskalender-generator/*.test.mjs"
 ```
 
 Filene:

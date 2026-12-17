@@ -103,7 +103,7 @@ Ingen avhengigheter og ingen byggesteg. Fra roten av repoet:
 python -m http.server 8000
 # åpne http://localhost:8000/tools/hviletid-turnus-sjekk/
 
-node --test tools/hviletid-turnus-sjekk/
+node --test "tools/hviletid-turnus-sjekk/*.test.mjs"
 ```
 
 `logic.js` har all logikk og ingen DOM. `app.js` kobler den til siden. `logic.test.mjs` tester reglene og

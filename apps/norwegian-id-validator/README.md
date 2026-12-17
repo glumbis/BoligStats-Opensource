@@ -195,7 +195,7 @@ Skatteetaten's 2032 formula on more than 100,000 numbers.
 
 ```bash
 npm install
-npm test         # compiles TypeScript, then runs node --test on dist/test/
+npm test         # compiles TypeScript, then runs node --test on dist/test/*.test.js
 npm run build    # compiles to dist/
 ```
 

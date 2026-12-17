@@ -99,7 +99,7 @@ python -m http.server
 Testene bruker Nodes innebygde testløper (Node 18 eller nyere):
 
 ```bash
-node --test tools/arbeidsavtale-sjekk/
+node --test "tools/arbeidsavtale-sjekk/*.test.mjs"
 ```
 
 Filer: `index.html` (siden), `style.css`, `app.js` (kobler logikken til siden), `logic.js` (alle regler, uten DOM)

@@ -72,7 +72,7 @@ Ikke juridisk rådgivning. Les reglene hos [Luftfartstilsynet](https://www.luftf
 python -m http.server
 # åpne http://localhost:8000/tools/forsinket-fly-kompensasjon-kalkulator/
 
-node --test tools/forsinket-fly-kompensasjon-kalkulator/
+node --test "tools/forsinket-fly-kompensasjon-kalkulator/*.test.mjs"
 ```
 
 Oppdatere flyplassene: last ned `https://davidmegginson.github.io/ourairports-data/airports.csv` og kjør

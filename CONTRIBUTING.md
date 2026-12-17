@@ -47,7 +47,7 @@ The website uses these fields for titles, search results and link previews.
   `python -m http.server` from the repository root.
 - Plain HTML, CSS and JavaScript as ES modules. No build step, no dependencies.
 - The logic (every calculation or rule) lives in a pure module, `logic.js`, with no DOM, and is tested in
-  `logic.test.mjs` with Node's built-in runner: `node --test tools/<slug>/`. `app.js` only connects it to the page.
+  `logic.test.mjs` with Node's built-in runner: `node --test "tools/<slug>/*.test.mjs"`. `app.js` only connects it to the page.
 - Everything happens in the user's browser. Nothing the user types leaves their machine.
 - Works on a phone, by keyboard and with a screen reader: labels on every input, real buttons, enough contrast.
 - Numbers that change (tax rates, fees, prices) live in clearly named constants at the top of `logic.js`, each with

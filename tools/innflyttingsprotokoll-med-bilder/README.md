@@ -74,7 +74,7 @@ Fra roten av repoet:
 python -m http.server 8000
 # åpne http://localhost:8000/tools/innflyttingsprotokoll-med-bilder/
 
-node --test tools/innflyttingsprotokoll-med-bilder/
+node --test "tools/innflyttingsprotokoll-med-bilder/*.test.mjs"
 ```
 
 Testene (Node 22+) dekker datoregning (skuddår, årsskifte, null og negative dager, ugyldige datoer, år etter 9999), fristene,

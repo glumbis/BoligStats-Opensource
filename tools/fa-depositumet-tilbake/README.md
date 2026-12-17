@@ -62,7 +62,7 @@ Ingen avhengigheter og ingen byggesteg. Fra roten av repoet:
 python -m http.server 8000
 # åpne http://localhost:8000/tools/fa-depositumet-tilbake/
 
-node --test tools/fa-depositumet-tilbake/
+node --test "tools/fa-depositumet-tilbake/*.test.mjs"
 ```
 
 `logic.js` har alle regler og tekster uten DOM, `app.js` kobler dem til siden, og `logic.test.mjs` tester fristene
