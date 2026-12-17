@@ -18,3 +18,6 @@ exclude:
   - "**/target"
   - "**/dist"
   - "**/coverage"
+# Serve papers/<slug>/README.md at papers/<slug>/ even though it has front matter.
+readme_index:
+  with_frontmatter: true
