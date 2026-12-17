@@ -14,5 +14,6 @@ Stories about one place in Oslo and Akershus, built on public data. Local papers
 | [Hovinbekken ved Risløkka: 17 høringssvar etter fire år med planlegging](hovinbekken-gjenapning-rislokka-okern.md) | Planen for å åpne Hovinbekken mellom Risløkka og Økern har vært på høring. Hva kommunen vil, hvem som har sagt sin mening, hvorfor flom går igjen i sakspapirene, og hvor du følger saken. | nb |
 | [Kjeller flyplass: Forsvaret går ut i 2026, men planen for den nye bydelen skal etter framdriftsplanen vedtas i 2029](kjeller-flyplass-legges-ned.md) | Norges eldste flyplass skal bli bydel i Lillestrøm. Vedtakene, tidslinjen og det som ennå ikke er avklart, med kilder. | nb |
 | [Østensjøvannet: bekken skal opp av røret vinteren 2027](ostensjovannet-bekk-gjenapnes.md) | Oslo kommune skal åpne et bekkeløp i Østensjøvannet naturreservat. Tidsplanen, hvorfor bekkene havnet i rør, og hva som er usikkert. | nb |
+| [Nesten halve Nesodden har minst en måned uten sol rundt jul](soltimer-nesodden.md) | BoligStats har regnet på sola ved 8 784 adresser på Nesodden. Sommeren er nesten lik overalt; om vinteren er forskjellene store. | nb |
 
 This list is written by `node scripts/indexes.mjs` from each piece's front matter. How to add a piece: [CONTRIBUTING.md](../../CONTRIBUTING.md).
